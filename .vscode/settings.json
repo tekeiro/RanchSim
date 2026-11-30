@@ -1,0 +1,14 @@
+{
+    "godotTools.editorPath.godot4": "godot-mono",
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.jj": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "**/*.uid": true,
+        "**/*.import": true
+    },
+    "terminal.integrated.fontFamily": "MesloLGS Nerd Font Mono"
+}
