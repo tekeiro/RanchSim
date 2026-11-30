@@ -1,0 +1,11 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://b801ufoimspdm"]
+
+[ext_resource type="Texture2D" uid="uid://dy8gt1j74cwwt" path="res://assets/ui/frames/9SliceFrame.png" id="1_gh4fq"]
+
+[resource]
+texture = ExtResource("1_gh4fq")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(9.903496, 10, 28.096504, 28)

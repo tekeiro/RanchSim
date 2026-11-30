@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://did0qd6uqlq0c"]
+
+[ext_resource type="StyleBox" uid="uid://b801ufoimspdm" path="res://assets/ui/styles/9slice_orange_frame.tres" id="1_ms35k"]
+[ext_resource type="Texture2D" uid="uid://bcjl34weufhdd" path="res://assets/ui/icons/Icons.png" id="2_hijpw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1vif"]
+atlas = ExtResource("2_hijpw")
+region = Rect2(32, 17, 15, 15)
+
+[node name="Money" type="PanelContainer" unique_id=176200679]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 50)
+theme_override_styles/panel = ExtResource("1_ms35k")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1881489597]
+layout_mode = 2
+
+[node name="lbMoney" type="Label" parent="HBoxContainer" unique_id=1047822766]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "40000"
+
+[node name="iconMoney" type="TextureRect" parent="HBoxContainer" unique_id=933371418]
+layout_mode = 2
+texture = SubResource("AtlasTexture_o1vif")
+stretch_mode = 5

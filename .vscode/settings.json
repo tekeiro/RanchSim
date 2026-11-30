@@ -10,5 +10,6 @@
         "**/*.uid": true,
         "**/*.import": true
     },
-    "terminal.integrated.fontFamily": "MesloLGS Nerd Font Mono"
+    "terminal.integrated.fontFamily": "MesloLGS Nerd Font Mono",
+    "dotnet.defaultSolution": "RanchSim.sln"
 }
