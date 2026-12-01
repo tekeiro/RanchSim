@@ -2,6 +2,9 @@
 
 [ext_resource type="TileSet" uid="uid://oil0ug3sva6e" path="res://assets/tilesets/ground.tres" id="1_s3esy"]
 [ext_resource type="PackedScene" uid="uid://did0qd6uqlq0c" path="res://assets/ui/controls/money.tscn" id="2_72e8q"]
+[ext_resource type="PackedScene" uid="uid://bobangorhqnei" path="res://assets/ui/controls/hotbar_action_btn.tscn" id="3_d2op2"]
+[ext_resource type="Texture2D" uid="uid://d1itc6ebom7xr" path="res://assets/ui/icons/hire_workers.tres" id="4_0rdsr"]
+[ext_resource type="PackedScene" uid="uid://c5mk3govevoxp" path="res://assets/ui/controls/modals/hire_workers_window.tscn" id="5_ipu61"]
 
 [node name="Root" type="Node2D" unique_id=380882732]
 
@@ -39,7 +42,15 @@ size_flags_vertical = 3
 layout_mode = 2
 
 [node name="ButtonsBar" type="HBoxContainer" parent="UI_container/FullRect/VBoxContainer/BottomBar" unique_id=885625754]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+alignment = 1
+
+[node name="actionsBtn" parent="UI_container/FullRect/VBoxContainer/BottomBar/ButtonsBar" unique_id=71045249 instance=ExtResource("3_d2op2")]
+layout_mode = 2
+IconTexture = ExtResource("4_0rdsr")
+
+[node name="hotbarSlot" parent="UI_container/FullRect/VBoxContainer/BottomBar/ButtonsBar" unique_id=2089276173 instance=ExtResource("3_d2op2")]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="UI_container/FullRect/VBoxContainer/BottomBar/ButtonsBar" unique_id=765210310]
-layout_mode = 2
+[node name="HireWorkersWindow" parent="UI_container" unique_id=750266160 instance=ExtResource("5_ipu61")]

@@ -1,0 +1,11 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://bb5561c67v53w"]
+
+[ext_resource type="Texture2D" uid="uid://cakb04wrh8a4m" path="res://assets/ui/windows/Book.png" id="1_yksug"]
+
+[resource]
+texture = ExtResource("1_yksug")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
+region_rect = Rect2(23, 7, 194, 147)

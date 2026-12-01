@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://by2gj1mm08rv0"
-path="res://.godot/imported/9sliceFrame_orange.png-23ac7b77690c87cbd7a568cfa431599a.ctex"
+uid="uid://dqgv63yddmeyf"
+path="res://.godot/imported/Bookmark2.png-debd8e926636ad9af97d66b9d045cf35.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/frames/9sliceFrame_orange.png"
-dest_files=["res://.godot/imported/9sliceFrame_orange.png-23ac7b77690c87cbd7a568cfa431599a.ctex"]
+source_file="res://assets/ui/windows/Bookmark2.png"
+dest_files=["res://.godot/imported/Bookmark2.png-debd8e926636ad9af97d66b9d045cf35.ctex"]
 
 [params]
 

@@ -1,0 +1,11 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://brhl8n00kh0t7"]
+
+[ext_resource type="Texture2D" uid="uid://85naxajqr2ji" path="res://assets/ui/windows/Borders.png" id="1_8rrlk"]
+
+[resource]
+texture = ExtResource("1_8rrlk")
+texture_margin_left = 6.0
+texture_margin_top = 5.0
+texture_margin_right = 6.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(4, 104, 40, 33)
