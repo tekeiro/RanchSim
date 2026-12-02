@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="WorkerNamesData" format=3 uid="uid://dwl2k1mlsu2ey"]
+
+[ext_resource type="Script" uid="uid://dpevftp0id312" path="res://code/Domain/Workers/Data/WorkerNamesData.cs" id="1_8pujo"]
+
+[resource]
+script = ExtResource("1_8pujo")
+FirstNames = PackedStringArray("Hans", "Fulanito", "Menganito", "Maria", "Pepa", "Jose", "Sandra", "Alicia", "Betty", "Hermes", "Nicolas", "Patricia", "Marcela", "Armando", "Sandro")
+LastNames = PackedStringArray("Smith", "Lopez", "Sanchez", "Perez", "Rodriguez", "Solo", "Balanguer", "Pinzon Solano", "Mora", "Fernandez", "Valencia", "Mendoza", "Rey", "de los Palotes", "Alterio")
+metadata/_custom_type_script = "uid://dpevftp0id312"

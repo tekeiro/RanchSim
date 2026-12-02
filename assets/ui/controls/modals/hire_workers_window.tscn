@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://c5mk3govevoxp"]
 
 [ext_resource type="StyleBox" uid="uid://bb5561c67v53w" path="res://assets/ui/styles/9patch_book.tres" id="1_0nqqn"]
+[ext_resource type="Script" uid="uid://b4dtde2jthpna" path="res://code/Controls/MainGameScene/HireWorkersModal/HireWorkersWindow.cs" id="1_wjb0v"]
+[ext_resource type="PackedScene" uid="uid://dkmci246lid46" path="res://assets/ui/controls/modals/hire_workers_job_item.tscn" id="2_8vnb5"]
 [ext_resource type="StyleBox" uid="uid://brhl8n00kh0t7" path="res://assets/ui/styles/9patch_border_lazo.tres" id="2_wsn84"]
+[ext_resource type="PackedScene" uid="uid://bn1mxbjc1qtex" path="res://assets/ui/controls/modals/hire_worker_item.tscn" id="3_5khx3"]
 [ext_resource type="Texture2D" uid="uid://lnsfcqpixi78" path="res://assets/ui/frames/9SliceHotbar.png" id="3_cmry8"]
 [ext_resource type="Texture2D" uid="uid://b3kr26oicwpte" path="res://assets/ui/icons/money.tres" id="4_wsn84"]
 [ext_resource type="Texture2D" uid="uid://codb77dutpysj" path="res://assets/ui/buttons/btn_ok_normal.tres" id="5_01qko"]
@@ -22,6 +25,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_wjb0v")
+WorkerItem = ExtResource("3_5khx3")
+JobItem = ExtResource("2_8vnb5")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1184288315]
 layout_mode = 1
@@ -48,13 +54,20 @@ layout_mode = 2
 layout_mode = 2
 text = "Hire Workers"
 
+[node name="lstJobs" type="HBoxContainer" parent="CenterContainer/PanelContainer/Pages/Page1" unique_id=1580537279]
+unique_name_in_owner = true
+layout_mode = 2
+
 [node name="ScrollContainer" type="ScrollContainer" parent="CenterContainer/PanelContainer/Pages/Page1" unique_id=1827342117]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = ExtResource("2_wsn84")
 
 [node name="lstWorkers" type="VBoxContainer" parent="CenterContainer/PanelContainer/Pages/Page1/ScrollContainer" unique_id=920414690]
+unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="PageSpacer" type="Control" parent="CenterContainer/PanelContainer/Pages" unique_id=748608268]
 custom_minimum_size = Vector2(38, 0)
@@ -79,10 +92,10 @@ expand_mode = 2
 
 [node name="workerIcon" type="TextureRect" parent="CenterContainer/PanelContainer/Pages/Page2/VBoxContainer/HBoxContainer/frmWorker" unique_id=162994574]
 layout_mode = 0
-offset_left = 7.0
-offset_top = 7.0
-offset_right = 29.0
-offset_bottom = 29.0
+offset_left = 11.0
+offset_top = 10.0
+offset_right = 41.0
+offset_bottom = 38.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/Pages/Page2/VBoxContainer/HBoxContainer" unique_id=232915575]
 layout_mode = 2
@@ -113,6 +126,7 @@ theme_override_constants/separation = 8
 alignment = 2
 
 [node name="btnOk" type="TextureButton" parent="CenterContainer/PanelContainer/Pages/Page2/VBoxContainer/footerButtons" unique_id=926355058]
+unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 2
 theme = SubResource("Theme_o1vif")
@@ -120,6 +134,7 @@ texture_normal = ExtResource("5_01qko")
 texture_pressed = ExtResource("6_5khx3")
 
 [node name="btnCancel" type="TextureButton" parent="CenterContainer/PanelContainer/Pages/Page2/VBoxContainer/footerButtons" unique_id=1914754096]
+unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 2
 theme = SubResource("Theme_o1vif")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="JobData" format=3 uid="uid://dqrbwm6swgbv4"]
+
+[ext_resource type="Texture2D" uid="uid://d1itc6ebom7xr" path="res://assets/ui/icons/hire_workers.tres" id="1_0iatm"]
+[ext_resource type="Script" uid="uid://ci4msct42cdgv" path="res://code/Domain/Workers/Data/JobData.cs" id="1_clwor"]
+
+[resource]
+script = ExtResource("1_clwor")
+Icon = ExtResource("1_0iatm")
+SalaryMin = 200
+SalaryMax = 600
+Id = "J001"
+DisplayName = "Farmer"
+metadata/_custom_type_script = "uid://ci4msct42cdgv"

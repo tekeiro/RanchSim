@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bn1mxbjc1qtex"]
+
+[ext_resource type="StyleBox" uid="uid://b801ufoimspdm" path="res://assets/ui/styles/9slice_orange_frame.tres" id="1_pr3y0"]
+[ext_resource type="Script" uid="uid://nxw578f6qb" path="res://code/Controls/MainGameScene/HireWorkersModal/HireWorkerItem.cs" id="2_ghlkn"]
+[ext_resource type="Texture2D" uid="uid://lnsfcqpixi78" path="res://assets/ui/frames/9SliceHotbar.png" id="2_hgmtm"]
+[ext_resource type="Texture2D" uid="uid://b3kr26oicwpte" path="res://assets/ui/icons/money.tres" id="3_ghlkn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1vif"]
+atlas = ExtResource("2_hgmtm")
+region = Rect2(6, 6, 35, 37)
+
+[node name="workerItem" type="PanelContainer" unique_id=631562458]
+custom_minimum_size = Vector2(0, 60)
+propagate_maximum_size = false
+theme_override_styles/panel = ExtResource("1_pr3y0")
+script = ExtResource("2_ghlkn")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1216900472]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="frmWorker" type="TextureRect" parent="HBoxContainer" unique_id=222908255]
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_o1vif")
+expand_mode = 2
+
+[node name="workerIcon" type="TextureRect" parent="HBoxContainer/frmWorker" unique_id=2072806601]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 11.0
+offset_top = 10.0
+offset_right = 43.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=2067923534]
+layout_mode = 2
+
+[node name="lbWorkerJob" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=866823735]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Farmer"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=2070716217]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2146985369]
+layout_mode = 2
+texture = ExtResource("3_ghlkn")
+expand_mode = 2
+
+[node name="lbWorkerSalary" type="Label" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1192027502]
+unique_name_in_owner = true
+layout_mode = 2
+text = "450"
