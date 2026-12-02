@@ -50,33 +50,37 @@ public partial class HireWorkersWindow : Control
 		btnCancel.Pressed += OnBtnCancelPressed;
 	}
 
-    public override void _ExitTree()
-    {
-        btnOk.Pressed -= OnBtnOkPressed;
+	public override void _ExitTree()
+	{
+		btnOk.Pressed -= OnBtnOkPressed;
 		btnCancel.Pressed -= OnBtnCancelPressed;
-    }
+	}
 
 	private void OnBtnOkPressed()
-    {
-        if (Selected != null)
+	{
+		if (Selected != null)
 		{
 			farm.WorkerSystem.HireWorker(Selected);
+			WorkerHired?.Invoke(Selected);
 		}
-    }
-
-    private void OnBtnCancelPressed()
-    {
-        Hide();
+		Hide();
 		Selected = null;
-    }
+	}
 
-	public void Show(int numberOfCandidates)
+	private void OnBtnCancelPressed()
+	{
+		Hide();
+		Cancel?.Invoke();
+		Selected = null;
+	}
+
+	public void ShowModal(int numberOfCandidates)
 	{
 		nCandidates = numberOfCandidates;
 		
 		var workerSystem = farm.WorkerSystem;
 		
-		// TODO rellenar jobs con los jobs item
+		// rellenar jobs con los jobs item
 		lstJobs.RemoveAllChildren();
 		foreach(var job in workerSystem.Jobs)
 		{

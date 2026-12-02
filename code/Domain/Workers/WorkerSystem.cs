@@ -8,6 +8,8 @@ public class WorkerSystem
 {
     private RandomNumberGenerator rng;
     private WorkerNamesData workerNamesData;
+    private EconomicsSystem Economics;
+    private TimeSystem TimeSystem;
     private readonly Catalog<JobData> _jobs;
     private readonly List<Worker> _hired = new();
 
@@ -17,11 +19,17 @@ public class WorkerSystem
 
     public event Action<Worker> WorkerHired;
 
-    public WorkerSystem(WorkerNamesData namesCatalog, Catalog<JobData> jobs, RandomNumberGenerator randomGenerator)
+    public WorkerSystem(WorkerNamesData namesCatalog, Catalog<JobData> jobs, 
+        RandomNumberGenerator randomGenerator, EconomicsSystem economics,
+        TimeSystem timeSystem)
     {
         _jobs = jobs;
         rng = randomGenerator;
         workerNamesData = namesCatalog;
+        Economics = economics;
+        TimeSystem = timeSystem;
+
+        TimeSystem.SeasonPassed += OnSeasonPassed;
     }
 
     /// <summary>
@@ -52,9 +60,25 @@ public class WorkerSystem
         return workers;
     }
 
+    public bool CanHireWorker(Worker worker)
+    {
+        return Economics.TryOutcome(TransactionAction.HIRED_WORKER, worker.BaseSalary);
+    }
+
     public void HireWorker(Worker worker)
     {
-        
+        Economics.AddOutcome(TransactionAction.HIRED_WORKER,
+            TimeSystem.Now, worker.BaseSalary);
+        _hired.Add(worker);
+    }
+
+    private void OnSeasonPassed(GameTimestamp timestamp)
+    {
+        foreach(var worker in _hired)
+        {
+            Economics.AddOutcome(TransactionAction.WORKER_SALARY, TimeSystem.Now, worker.BaseSalary);
+            GD.Print($"Worker salary {worker.BaseSalary}$ paid");
+        }
     }
 
     // TODO: MEJORA: Que se cacheen los candidatos durante un tiempo

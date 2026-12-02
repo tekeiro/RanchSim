@@ -17,6 +17,8 @@ public partial class Farm : Node
 	public GameDatabase database = null;
 
 	public WorkerSystem WorkerSystem {get; private set; } = null!;
+	public TimeSystem TimeSystem { get; private set; } = null!;
+	public EconomicsSystem Economics {get; private set;} = null!;
 
 
 	/// <summary>
@@ -29,14 +31,19 @@ public partial class Farm : Node
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		TimeSystem = new TimeSystem();
+		Economics = new EconomicsSystem(GameConstants.INITIAL_MONEY);
+
 		var jobsCatalog = new Catalog<JobData>(database.Jobs);
 
 		WorkerSystem = new WorkerSystem(database.WorkerNamesData,
-			jobsCatalog, Fork());
+			jobsCatalog, Fork(), Economics, TimeSystem);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+		TimeSystem.Advance(delta);
 	}
+	
 }

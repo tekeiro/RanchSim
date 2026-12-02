@@ -38,8 +38,9 @@ layout_mode = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="UI_container/FullRect/VBoxContainer/TopBar" unique_id=1568565792]
 layout_mode = 2
 
-[node name="Money" parent="UI_container/FullRect/VBoxContainer/TopBar/HBoxContainer" unique_id=176200679 instance=ExtResource("2_72e8q")]
+[node name="Money" parent="UI_container/FullRect/VBoxContainer/TopBar/HBoxContainer" unique_id=176200679 node_paths=PackedStringArray("Farm") instance=ExtResource("2_72e8q")]
 layout_mode = 2
+Farm = NodePath("../../../../../../Farm")
 
 [node name="Spacer" type="Control" parent="UI_container/FullRect/VBoxContainer" unique_id=1198964382]
 layout_mode = 2
@@ -53,12 +54,16 @@ custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 alignment = 1
 
-[node name="actionsBtn" parent="UI_container/FullRect/VBoxContainer/BottomBar/ButtonsBar" unique_id=71045249 instance=ExtResource("3_d2op2")]
+[node name="hireWorkersAction" parent="UI_container/FullRect/VBoxContainer/BottomBar/ButtonsBar" unique_id=71045249 instance=ExtResource("3_d2op2")]
+unique_name_in_owner = true
 layout_mode = 2
 IconTexture = ExtResource("4_0rdsr")
+Action = null
 
 [node name="hotbarSlot" parent="UI_container/FullRect/VBoxContainer/BottomBar/ButtonsBar" unique_id=2089276173 instance=ExtResource("3_d2op2")]
 layout_mode = 2
+Action = null
 
 [node name="HireWorkersWindow" parent="UI_container" unique_id=750266160 instance=ExtResource("5_ipu61")]
 unique_name_in_owner = true
+visible = false

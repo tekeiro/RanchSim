@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://did0qd6uqlq0c"]
 
 [ext_resource type="StyleBox" uid="uid://b801ufoimspdm" path="res://assets/ui/styles/9slice_orange_frame.tres" id="1_ms35k"]
+[ext_resource type="Script" uid="uid://b1vosvp4e7icu" path="res://code/Controls/MainGameScene/MoneyDisplay.cs" id="2_3gagn"]
 [ext_resource type="Texture2D" uid="uid://bcjl34weufhdd" path="res://assets/ui/icons/Icons.png" id="2_hijpw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o1vif"]
@@ -11,11 +12,13 @@ region = Rect2(32, 17, 15, 15)
 texture_filter = 1
 custom_minimum_size = Vector2(200, 50)
 theme_override_styles/panel = ExtResource("1_ms35k")
+script = ExtResource("2_3gagn")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1881489597]
 layout_mode = 2
 
 [node name="lbMoney" type="Label" parent="HBoxContainer" unique_id=1047822766]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 20
