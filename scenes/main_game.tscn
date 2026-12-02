@@ -9,6 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://d1itc6ebom7xr" path="res://assets/ui/icons/hire_workers.tres" id="4_0rdsr"]
 [ext_resource type="PackedScene" uid="uid://c5mk3govevoxp" path="res://assets/ui/controls/modals/hire_workers_window.tscn" id="5_ipu61"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2l77h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_70vka"]
+
 [node name="Root" type="Node2D" unique_id=380882732]
 
 [node name="Farm" type="Node" parent="." unique_id=1322610513]
@@ -35,6 +39,7 @@ layout_mode = 2
 
 [node name="TopBar" type="PanelContainer" parent="UI_container/FullRect/VBoxContainer" unique_id=968461551]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_2l77h")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="UI_container/FullRect/VBoxContainer/TopBar" unique_id=1568565792]
 layout_mode = 2
@@ -49,6 +54,7 @@ size_flags_vertical = 3
 
 [node name="BottomBar" type="PanelContainer" parent="UI_container/FullRect/VBoxContainer" unique_id=940441598]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_70vka")
 
 [node name="ButtonsBar" type="HBoxContainer" parent="UI_container/FullRect/VBoxContainer/BottomBar" unique_id=885625754]
 custom_minimum_size = Vector2(0, 64)
@@ -58,10 +64,12 @@ alignment = 1
 [node name="hireWorkersAction" parent="UI_container/FullRect/VBoxContainer/BottomBar/ButtonsBar" unique_id=71045249 instance=ExtResource("3_d2op2")]
 unique_name_in_owner = true
 layout_mode = 2
+stretch_mode = 5
 IconTexture = ExtResource("4_0rdsr")
 
 [node name="hotbarSlot" parent="UI_container/FullRect/VBoxContainer/BottomBar/ButtonsBar" unique_id=2089276173 instance=ExtResource("3_d2op2")]
 layout_mode = 2
+stretch_mode = 5
 
 [node name="HireWorkersWindow" parent="UI_container" unique_id=750266160 instance=ExtResource("5_ipu61")]
 unique_name_in_owner = true

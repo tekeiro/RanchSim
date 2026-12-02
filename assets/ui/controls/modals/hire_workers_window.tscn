@@ -49,6 +49,7 @@ layout_mode = 2
 [node name="Page1" type="VBoxContainer" parent="CenterContainer/PanelContainer/Pages" unique_id=1436293583]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
+theme_override_constants/separation = 0
 
 [node name="lbTitle" type="Label" parent="CenterContainer/PanelContainer/Pages/Page1" unique_id=1091428280]
 layout_mode = 2
