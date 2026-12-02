@@ -14,6 +14,9 @@ public partial class HireWorkersWindow : Control
 	private VBoxContainer lstWorkers;
 	private TextureButton btnOk;
 	private TextureButton btnCancel;
+	private Label lbWorkerName;
+	private Label lbWorkerSalary;
+	private TextureRect workerIcon;
 
 	private Farm farm = null;
 	private int nCandidates = 0;
@@ -45,6 +48,10 @@ public partial class HireWorkersWindow : Control
 		lstWorkers = GetNode<VBoxContainer>("%lstWorkers");
 		btnOk = GetNode<TextureButton>("%btnOk");
 		btnCancel = GetNode<TextureButton>("%btnCancel");
+		lbWorkerName = GetNode<Label>("%lbWorkerName");
+		lbWorkerSalary = GetNode<Label>("%lbWorkerSalary");
+		workerIcon = GetNode<TextureRect>("%workerIcon");
+
 
 		btnOk.Pressed += OnBtnOkPressed;
 		btnCancel.Pressed += OnBtnCancelPressed;
@@ -113,6 +120,12 @@ public partial class HireWorkersWindow : Control
 	private void OnWorkerSelected(Worker worker)
 	{
 		Selected = worker;
+		if (worker != null)
+		{
+			lbWorkerName.Text = worker.Name;
+			lbWorkerSalary.Text = worker.BaseSalary.ToString();
+			workerIcon.Texture = worker.Job.Icon;
+		}
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

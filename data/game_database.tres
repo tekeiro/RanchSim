@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="GameDatabase" format=3 uid="uid://4rv221grydps"]
+
+[ext_resource type="Script" uid="uid://ci4msct42cdgv" path="res://code/Domain/Workers/Data/JobData.cs" id="1_aduof"]
+[ext_resource type="Resource" uid="uid://dqrbwm6swgbv4" path="res://data/jobs/farmer.tres" id="2_bnsdg"]
+[ext_resource type="Script" uid="uid://fthf67bmh82a" path="res://code/Domain/Common/GameDatabase.cs" id="2_tb0gs"]
+[ext_resource type="Resource" uid="uid://dwl2k1mlsu2ey" path="res://data/worker_names.tres" id="3_md0f1"]
+
+[resource]
+script = ExtResource("2_tb0gs")
+Jobs = Array[ExtResource("1_aduof")]([ExtResource("2_bnsdg")])
+WorkerNamesData = ExtResource("3_md0f1")
+metadata/_custom_type_script = "uid://fthf67bmh82a"

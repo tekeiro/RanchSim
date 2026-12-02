@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bobangorhqnei"]
 
 [ext_resource type="Texture2D" uid="uid://dcruf8qqc4hiq" path="res://assets/ui/frames/HotbarSlot.png" id="1_k3fiw"]
-[ext_resource type="Script" path="res://code/Controls/HotbarActionBtn.cs" id="2_75qb4"]
+[ext_resource type="Script" uid="uid://5mymee4f1spj" path="res://code/Controls/MainGameScene/HotbarActionBtn.cs" id="2_75qb4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pvawq"]
 atlas = ExtResource("1_k3fiw")
