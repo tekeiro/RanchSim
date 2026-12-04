@@ -10,6 +10,18 @@
         "**/*.uid": true,
         "**/*.import": true
     },
+    "files.watcherExclude": {
+        ".git/objects/**": true,
+        ".git/subtree-cache/**": true,
+        ".hg/store/**": true,
+        "*/.git/objects/**": true,
+        "*/.git/subtree-cache/**": true,
+        "*/.hg/store/**": true,
+        "**/.godot/**": true
+    },
+    "search.exclude": {
+        "**/.godot/**": true
+    },
     "terminal.integrated.fontFamily": "MesloLGS Nerd Font Mono",
     "dotnet.defaultSolution": "RanchSim.sln"
 }
