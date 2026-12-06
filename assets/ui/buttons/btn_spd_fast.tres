@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://bcid8rsj6cl2p"]
+
+[ext_resource type="Texture2D" uid="uid://bhanfxxcja1pq" path="res://assets/ui/buttons/botones_velocidad_spritesheet.png" id="1_d5xf5"]
+
+[resource]
+atlas = ExtResource("1_d5xf5")
+region = Rect2(33, 17, 14, 15)

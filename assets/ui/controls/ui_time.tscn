@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bjdbmurj86lpp"]
+
+[ext_resource type="Script" uid="uid://dtopvph0p8mvi" path="res://code/Controls/MainGameScene/UiTime.cs" id="1_1vehc"]
+[ext_resource type="StyleBox" uid="uid://b801ufoimspdm" path="res://assets/ui/styles/9slice_orange_frame.tres" id="1_6bmd5"]
+[ext_resource type="Texture2D" uid="uid://cttpcfkgp5sot" path="res://assets/ui/icons/calendar.tres" id="2_1vehc"]
+[ext_resource type="Texture2D" uid="uid://bdri02wvpma0d" path="res://assets/ui/buttons/btn_paused.tres" id="3_ww0bu"]
+[ext_resource type="Texture2D" uid="uid://cifxisco6pjp0" path="res://assets/ui/buttons/btn_paused_pressed.tres" id="4_l600x"]
+[ext_resource type="Texture2D" uid="uid://c6mil5tu1r4ce" path="res://assets/ui/buttons/btn_spd_normal.tres" id="5_xonif"]
+[ext_resource type="Texture2D" uid="uid://d1jl38p5reww4" path="res://assets/ui/buttons/btn_spd_normal_pressed.tres" id="6_142ay"]
+[ext_resource type="Texture2D" uid="uid://bcid8rsj6cl2p" path="res://assets/ui/buttons/btn_spd_fast.tres" id="7_n6lnm"]
+[ext_resource type="Texture2D" uid="uid://defpcey4wggai" path="res://assets/ui/buttons/btn_spd_fast_pressed.tres" id="8_xcygc"]
+[ext_resource type="Texture2D" uid="uid://cysy0kkf14p5p" path="res://assets/ui/buttons/btn_spd_fastest.tres" id="9_panke"]
+[ext_resource type="Texture2D" uid="uid://bht0kp7edrlyv" path="res://assets/ui/buttons/btn_spd_fastest_pressed.tres" id="10_8xx07"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aqpba"]
+
+[node name="PanelContainer" type="PanelContainer" unique_id=1327466268]
+theme_override_styles/panel = SubResource("StyleBoxEmpty_aqpba")
+script = ExtResource("1_1vehc")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1603378208]
+layout_mode = 2
+
+[node name="Money" type="PanelContainer" parent="VBoxContainer" unique_id=350665079]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_6bmd5")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Money" unique_id=378361198]
+layout_mode = 2
+
+[node name="icnCalendar" type="TextureRect" parent="VBoxContainer/Money/HBoxContainer" unique_id=860920656]
+layout_mode = 2
+texture = ExtResource("2_1vehc")
+stretch_mode = 5
+
+[node name="lbTime" type="Label" parent="VBoxContainer/Money/HBoxContainer" unique_id=249665984]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "40000"
+horizontal_alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1973810383]
+layout_mode = 2
+alignment = 2
+
+[node name="btnPaused" type="TextureButton" parent="VBoxContainer/HBoxContainer" unique_id=1981114807]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture_normal = ExtResource("3_ww0bu")
+texture_pressed = ExtResource("4_l600x")
+stretch_mode = 5
+
+[node name="btnNormal" type="TextureButton" parent="VBoxContainer/HBoxContainer" unique_id=188400805]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture_normal = ExtResource("5_xonif")
+texture_pressed = ExtResource("6_142ay")
+stretch_mode = 5
+
+[node name="btnFast" type="TextureButton" parent="VBoxContainer/HBoxContainer" unique_id=1600021495]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture_normal = ExtResource("7_n6lnm")
+texture_pressed = ExtResource("8_xcygc")
+stretch_mode = 5
+
+[node name="btnFastest" type="TextureButton" parent="VBoxContainer/HBoxContainer" unique_id=1567551932]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture_normal = ExtResource("9_panke")
+texture_pressed = ExtResource("10_8xx07")
+stretch_mode = 5
