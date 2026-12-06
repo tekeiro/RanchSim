@@ -23,6 +23,7 @@ public class TimeSystem
     public GameTimestamp Now => GameTimestamp.FromTicks(ticks);
 
     public event Action<GameTimestamp>? MinutePassed;
+    public event Action<GameTimestamp>? HourPassed;
     public event Action<GameTimestamp>? DayPassed;
     public event Action<GameTimestamp>? SeasonPassed;
     public event Action<GameTimestamp>? YearPassed;
@@ -71,6 +72,9 @@ public class TimeSystem
         var now = Now;
 
         MinutePassed?.Invoke(now);
+
+        if (ticks % MINUTES_PER_HOUR != 0) return;
+        HourPassed?.Invoke(now);
 
         if (ticks % MINUTES_PER_DAY != 0) return;
         DayPassed?.Invoke(now);
