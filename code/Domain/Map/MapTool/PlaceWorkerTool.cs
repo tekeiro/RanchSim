@@ -13,7 +13,7 @@ public class PlaceWorkerTool : IMapTool
 
 
     private MapInteraction _ctx = null!;
-    private Node2D? _ghost;
+    private WorkerFarmerGhost? _ghost;
 
     public PlaceWorkerTool(Worker candidate, WorkerSystem workers,
                            MapSystem map, PackedScene ghostScene)
@@ -27,7 +27,8 @@ public class PlaceWorkerTool : IMapTool
     public void OnEnter(MapInteraction ctx)
     {
         _ctx = ctx;
-        _ghost = _ghostScene.Instantiate<Node2D>();
+        _ghost = _ghostScene.Instantiate<WorkerFarmerGhost>();
+        _ghost.Init(_candidate);
         ctx.AddChild(_ghost);
     }
 
