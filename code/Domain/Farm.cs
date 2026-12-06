@@ -39,13 +39,14 @@ public partial class Farm : Node
 		var jobsCatalog = new Catalog<JobData>(database.Jobs);
 
 		WorkerSystem = new WorkerSystem(database.WorkerNamesData,
-			jobsCatalog, Fork(), Economics, TimeSystem);
+			jobsCatalog, Fork(), Economics, TimeSystem, MapSystem);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
 		TimeSystem.Advance(delta);
+		WorkerSystem.Tick(TimeSystem.GameDeltaMinutes);
 	}
 	
 }

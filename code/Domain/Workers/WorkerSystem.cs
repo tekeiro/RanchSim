@@ -6,10 +6,11 @@ using Godot;
 
 public class WorkerSystem
 {
-    private RandomNumberGenerator rng;
-    private WorkerNamesData workerNamesData;
-    private EconomicsSystem Economics;
-    private TimeSystem TimeSystem;
+    private readonly RandomNumberGenerator rng;
+    private readonly WorkerNamesData workerNamesData;
+    private readonly EconomicsSystem Economics;
+    private readonly TimeSystem TimeSystem;
+    private readonly MapSystem mapSystem;
     private readonly Catalog<JobData> _jobs;
     private readonly List<Worker> _hired = new();
 
@@ -18,16 +19,18 @@ public class WorkerSystem
     public IReadOnlyList<Worker> Hired => _hired;
 
     public event Action<Worker> WorkerHired;
+    public event Action<Worker> WorkerRemoved;
 
     public WorkerSystem(WorkerNamesData namesCatalog, Catalog<JobData> jobs, 
         RandomNumberGenerator randomGenerator, EconomicsSystem economics,
-        TimeSystem timeSystem)
+        TimeSystem timeSystem, MapSystem _mapSystem)
     {
         _jobs = jobs;
         rng = randomGenerator;
         workerNamesData = namesCatalog;
         Economics = economics;
         TimeSystem = timeSystem;
+        mapSystem = _mapSystem;
 
         TimeSystem.SeasonPassed += OnSeasonPassed;
     }
@@ -54,7 +57,8 @@ public class WorkerSystem
         {
             var workerName = workerNamesData.PickName(rng);
             var baseSalary = rng.RandiRange(jobData.SalaryMin, jobData.SalaryMax);
-            var theWorker = new Worker(jobData, workerName, baseSalary);
+            Genre genre = rng.RandiRange(0, 1) == 1 ? Genre.Male : Genre.Female;
+            var theWorker = new Worker(jobData, workerName, baseSalary, genre);
             workers.Add(theWorker);
         }
         return workers;
@@ -69,8 +73,9 @@ public class WorkerSystem
     {
         Economics.AddOutcome(TransactionAction.HIRED_WORKER,
             TimeSystem.Now, worker.BaseSalary);
-        worker.PlaceAt(cell, Orientation.Down);
+        worker.PlaceAt(mapSystem.CellToLocal(cell), Orientation.Down);
         _hired.Add(worker);
+        WorkerHired?.Invoke(worker);
     }
 
     private void OnSeasonPassed(GameTimestamp timestamp)
@@ -79,6 +84,14 @@ public class WorkerSystem
         {
             Economics.AddOutcome(TransactionAction.WORKER_SALARY, TimeSystem.Now, worker.BaseSalary);
             GD.Print($"Worker salary {worker.BaseSalary}$ paid");
+        }
+    }
+
+    public void Tick(double gameDeltaMinutes)
+    {
+        foreach(var worker in Hired)
+        {
+            worker.Tick(gameDeltaMinutes);
         }
     }
 

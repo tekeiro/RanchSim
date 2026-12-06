@@ -34,7 +34,7 @@ public partial class HireWorkersWindow : Control
 		}
 	}
 
-	public event Action<Worker> WorkerHired;
+	public event Action<Worker> WorkerSelectedToHire;
 	public event Action Cancel;
 
 
@@ -71,7 +71,7 @@ public partial class HireWorkersWindow : Control
 		if (Selected != null)
 		{
 			mapInteraction.BeginPlaceWorker(Selected);
-			WorkerHired?.Invoke(Selected);
+			WorkerSelectedToHire?.Invoke(Selected);
 		}
 		Hide();
 		Selected = null;

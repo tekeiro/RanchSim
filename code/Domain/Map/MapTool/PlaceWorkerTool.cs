@@ -42,7 +42,7 @@ public class PlaceWorkerTool : IMapTool
         if (_ghost == null) return;
         _ghost.GlobalPosition = _ctx.CellToWorld(cell);
         _ghost.Modulate = IsValid(cell) ? ValidColor : InvalidColor;
-        GD.Print("worker ghost scene cell: ", cell, " in global pos: ", _ghost.GlobalPosition);
+        // GD.Print("worker ghost scene cell: ", cell, " in global pos: ", _ghost.GlobalPosition);
     }
 
     public bool OnClick(Vector2I cell)
@@ -50,7 +50,7 @@ public class PlaceWorkerTool : IMapTool
         if (!IsValid(cell))
             return false;                 // sigue activa, el jugador puede probar otra celda
 
-        GD.Print("Clicked OK on cell: ", cell, " hiring...");
+        // GD.Print("Clicked OK on cell: ", cell, " hiring...");
         _workers.HireWorker(_candidate, cell);
         return true;                      // terminado → MapInteraction la desactiva
     }

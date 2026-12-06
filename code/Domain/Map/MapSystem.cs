@@ -7,6 +7,9 @@ public class MapSystem
     public const int REGION_CELLS_MAX_WIDTH = 256;
     public const int REGION_CELLS_MAX_HEIGHT = 256;
 
+    public const int CELL_WIDTH = 16;
+    public const int CELL_HEIGHT = 16;
+
 
     private AStarGrid2D grid;
     private Dictionary<Vector2I, Cell> cells;
@@ -35,6 +38,11 @@ public class MapSystem
     public IEnumerable<Vector2> FindPath(Vector2I from, Vector2I to)
     {
         return grid.GetPointPath(from, to, false);
+    }
+
+    public Vector2 CellToLocal(Vector2I cellPos)
+    {
+        return new Vector2(cellPos.X * CELL_WIDTH, cellPos.Y * CELL_HEIGHT);
     }
 
     public bool HasCell(Vector2I cell)

@@ -2,12 +2,25 @@
 
 [ext_resource type="Texture2D" uid="uid://d1itc6ebom7xr" path="res://assets/ui/icons/hire_workers.tres" id="1_0iatm"]
 [ext_resource type="Script" uid="uid://ci4msct42cdgv" path="res://code/Domain/Workers/Data/JobData.cs" id="1_clwor"]
+[ext_resource type="SpriteFrames" uid="uid://d2ggrnvhlsbgm" path="res://data/jobs/anims/farmer_anims.tres" id="1_lqnuq"]
+[ext_resource type="Texture2D" uid="uid://eij2fdqf8d7s" path="res://assets/characters/farmer/Idle.png" id="2_lqnuq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6v7o"]
+atlas = ExtResource("2_lqnuq")
+region = Rect2(519, 227, 18, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5cypo"]
+atlas = ExtResource("2_lqnuq")
+region = Rect2(38, 227, 20, 29)
 
 [resource]
 script = ExtResource("1_clwor")
 Icon = ExtResource("1_0iatm")
 SalaryMin = 200
 SalaryMax = 600
+MaleIdleDownPose = SubResource("AtlasTexture_5cypo")
+FemaleIdleDownPose = SubResource("AtlasTexture_o6v7o")
+Frames = ExtResource("1_lqnuq")
 Id = "J001"
 DisplayName = "Farmer"
 metadata/_custom_type_script = "uid://ci4msct42cdgv"

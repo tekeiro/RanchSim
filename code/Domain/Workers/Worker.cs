@@ -9,6 +9,7 @@ public class Worker
 
     public JobData Job {get;}
     public string Name {get; }
+    public Genre Genre { get; } = Genre.Male;
     public int BaseSalary {get; }
 
     public Vector2 Position {get; private set;}
@@ -21,11 +22,17 @@ public class Worker
 
     public WorkerStatus Status {get; private set;} = WorkerStatus.Idle;
 
-    public Worker(JobData job, string name, int baseSalary)
+    public Worker(JobData job, string name, int baseSalary, Genre genre)
     {
         Job = job;
         Name = name;
         BaseSalary = baseSalary;
+        Genre = genre;
+    }
+
+    public Texture2D GetIdleDownPose()
+    {
+        return Genre == Genre.Male ? Job.MaleIdleDownPose : Job.FemaleIdleDownPose;
     }
 
     public void PlaceAt(Vector2 position, Orientation orientation)
@@ -38,6 +45,14 @@ public class Worker
     {
         pathToMove = new Queue<Vector2I>(newRoute);
         Status = WorkerStatus.Moving;
+    }
+
+    public void Tick(double gameDeltaMinutes)
+    {
+        Orientation = Orientation.Down;
+        Status = WorkerStatus.Resting;
+        GD.Print($"Worker {Name} has status: {Status} and orientation: {Orientation}");
+        // TODO Maquina de estados
     }
 
 
