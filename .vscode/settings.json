@@ -23,5 +23,10 @@
         "**/.godot/**": true
     },
     "terminal.integrated.fontFamily": "MesloLGS Nerd Font Mono",
-    "dotnet.defaultSolution": "RanchSim.sln"
+    "dotnet.defaultSolution": "RanchSim.sln",
+    "dotnet.projectSdkPath": "/home/angelbme/.local/share/dotnetup/dotnet/dotnet",
+    "dotnet.projectRuntimePath": "",
+    "dotnetAcquisitionExtension.existingDotnetPath": [
+        { "extensionId": "ms-dotnettools.csharp", "path": "/home/angelbme/.local/share/dotnetup/dotnet/dotnet" }
+    ]
 }

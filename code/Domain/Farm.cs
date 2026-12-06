@@ -19,6 +19,7 @@ public partial class Farm : Node
 	public WorkerSystem WorkerSystem {get; private set; } = null!;
 	public TimeSystem TimeSystem { get; private set; } = null!;
 	public EconomicsSystem Economics {get; private set;} = null!;
+	public MapSystem MapSystem {get; private set;} = null!;
 
 
 	/// <summary>
@@ -33,6 +34,7 @@ public partial class Farm : Node
 	{
 		TimeSystem = new TimeSystem();
 		Economics = new EconomicsSystem(GameConstants.INITIAL_MONEY);
+		MapSystem = new MapSystem();
 
 		var jobsCatalog = new Catalog<JobData>(database.Jobs);
 

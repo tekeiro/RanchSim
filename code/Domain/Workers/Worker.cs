@@ -28,7 +28,7 @@ public class Worker
         BaseSalary = baseSalary;
     }
 
-    public void Colocate(Vector2 position, Orientation orientation)
+    public void PlaceAt(Vector2 position, Orientation orientation)
     {
         Position = position;
         Orientation = orientation;

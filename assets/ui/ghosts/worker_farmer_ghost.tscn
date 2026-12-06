@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b0n5ht2kmorw3"]
+
+[ext_resource type="Texture2D" uid="uid://dub7rmqqm8ct2" path="res://assets/characters/farmer.png" id="1_n26da"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_an1mp"]
+atlas = ExtResource("1_n26da")
+region = Rect2(6, 3, 20, 30)
+
+[node name="WorkerFarmerGhost" type="Sprite2D" unique_id=1157329306]
+texture_filter = 1
+texture = SubResource("AtlasTexture_an1mp")

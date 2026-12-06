@@ -9,6 +9,9 @@ public partial class HireWorkersWindow : Control
 
 	[Export]
 	public PackedScene JobItem {get; set;} = null;
+	
+	[Export]
+	public MapInteraction mapInteraction {get; set;} = null;
 
 	private HBoxContainer lstJobs;
 	private VBoxContainer lstWorkers;
@@ -67,7 +70,7 @@ public partial class HireWorkersWindow : Control
 	{
 		if (Selected != null)
 		{
-			farm.WorkerSystem.HireWorker(Selected);
+			mapInteraction.BeginPlaceWorker(Selected);
 			WorkerHired?.Invoke(Selected);
 		}
 		Hide();

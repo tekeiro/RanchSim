@@ -65,10 +65,11 @@ public class WorkerSystem
         return Economics.TryOutcome(TransactionAction.HIRED_WORKER, worker.BaseSalary);
     }
 
-    public void HireWorker(Worker worker)
+    public void HireWorker(Worker worker, Vector2I cell)
     {
         Economics.AddOutcome(TransactionAction.HIRED_WORKER,
             TimeSystem.Now, worker.BaseSalary);
+        worker.PlaceAt(cell, Orientation.Down);
         _hired.Add(worker);
     }
 

@@ -1,0 +1,61 @@
+
+using System.Collections.Generic;
+using Godot;
+
+public class MapSystem
+{
+    public const int REGION_CELLS_MAX_WIDTH = 256;
+    public const int REGION_CELLS_MAX_HEIGHT = 256;
+
+
+    private AStarGrid2D grid;
+    private Dictionary<Vector2I, Cell> cells;
+
+    public MapSystem() {
+        grid = new();
+        grid.Region = new Rect2I(0, 0, REGION_CELLS_MAX_WIDTH, REGION_CELLS_MAX_HEIGHT);
+        grid.DiagonalMode = AStarGrid2D.DiagonalModeEnum.OnlyIfNoObstacles;
+        grid.Update();
+
+        cells = new();
+    }
+
+    public bool IsInBounds(Vector2I cell)
+    {
+        return cell.X >= 0 && cell.Y >= 0 
+            && cell.X < REGION_CELLS_MAX_WIDTH
+            && cell.Y < REGION_CELLS_MAX_HEIGHT;
+    }
+
+    public bool IsWalkable(Vector2I cell)
+    {
+        return !grid.IsPointSolid(cell);
+    }
+
+    public IEnumerable<Vector2> FindPath(Vector2I from, Vector2I to)
+    {
+        return grid.GetPointPath(from, to, false);
+    }
+
+    public bool HasCell(Vector2I cell)
+    {
+        return cells.ContainsKey(cell);
+    }
+
+    public Cell? GetCell(Vector2I cell, Cell defaultCell = null)
+    {
+        return cells.GetValueOrDefault(cell, defaultCell);
+    }
+
+    public void SetCell(Vector2I cellPos, Cell cell)
+    {
+        cells[cellPos] = cell;
+        switch(cell.Type)
+        {
+            case CellType.Blocks:
+                grid.SetPointSolid(cellPos, true);
+                break;
+        }
+    }
+
+}
