@@ -45,6 +45,14 @@ public class MapSystem
         return new Vector2(cellPos.X * CELL_WIDTH, cellPos.Y * CELL_HEIGHT);
     }
 
+    public Vector2I LocalToCell(Vector2 localPos)
+    {
+        return new Vector2I(
+            Mathf.FloorToInt(localPos.X / CELL_WIDTH),
+            Mathf.FloorToInt( localPos.Y / CELL_HEIGHT)
+        );
+    }
+
     public bool HasCell(Vector2I cell)
     {
         return cells.ContainsKey(cell);
