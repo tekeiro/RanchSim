@@ -1,12 +1,38 @@
 [gd_resource type="Resource" script_class="GameDatabase" format=3 uid="uid://4rv221grydps"]
 
 [ext_resource type="Script" uid="uid://ci4msct42cdgv" path="res://code/Domain/Workers/Data/JobData.cs" id="1_aduof"]
+[ext_resource type="Script" uid="uid://dth7octg55o1i" path="res://code/Domain/Crop/Data/ProduceData.cs" id="1_y6o84"]
+[ext_resource type="Resource" uid="uid://ylhuyueasrf1" path="res://data/crops/produces/carrots.tres" id="2_avnym"]
 [ext_resource type="Resource" uid="uid://dqrbwm6swgbv4" path="res://data/jobs/farmer.tres" id="2_bnsdg"]
+[ext_resource type="Script" uid="uid://bi48kbwuqp3rv" path="res://code/Domain/Crop/Data/CropData.cs" id="2_foiff"]
 [ext_resource type="Script" uid="uid://fthf67bmh82a" path="res://code/Domain/Common/GameDatabase.cs" id="2_tb0gs"]
+[ext_resource type="Resource" uid="uid://c6jbw5ov181vb" path="res://data/crops/carrots.tres" id="3_c2odd"]
+[ext_resource type="Script" uid="uid://cxhie7upxfykh" path="res://code/Domain/Crop/Data/FertilizerData.cs" id="3_csd1v"]
 [ext_resource type="Resource" uid="uid://dwl2k1mlsu2ey" path="res://data/worker_names.tres" id="3_md0f1"]
+[ext_resource type="Resource" uid="uid://cr3qq84u5ttv8" path="res://data/items/fertilizer_basic.tres" id="5_8ooys"]
+[ext_resource type="Script" uid="uid://cid54ushyivgw" path="res://code/Domain/Crop/Data/SeedData.cs" id="6_c2odd"]
+[ext_resource type="Script" uid="uid://celnubk4q0lst" path="res://code/Domain/WorkerOrders/Data/WorkerTaskData.cs" id="7_5lpjw"]
+[ext_resource type="Resource" uid="uid://bwiy7pijxxufy" path="res://data/worker_tasks/till_plot.tres" id="10_4yj70"]
+[ext_resource type="Resource" uid="uid://ckg6fg8ljbh8w" path="res://data/crops/seeds/carrots.tres" id="10_avnym"]
+[ext_resource type="Script" uid="uid://cr6iilwqkhia2" path="res://code/Domain/Crop/Data/ThreatData.cs" id="11_4yj70"]
+[ext_resource type="Resource" uid="uid://c7a3vcubm830" path="res://data/worker_tasks/plant_crop.tres" id="11_avnym"]
+[ext_resource type="Script" uid="uid://cr40yg2lgg71h" path="res://code/Domain/Crop/Data/TreatmentData.cs" id="12_avnym"]
+[ext_resource type="Resource" uid="uid://bn340nnfvlc7g" path="res://data/threats/pest.tres" id="13_k83px"]
+[ext_resource type="Resource" uid="uid://jf6d1fsge08c" path="res://data/threats/weed.tres" id="14_83y8a"]
+[ext_resource type="Resource" uid="uid://bs278qtviawol" path="res://data/threats/fungus.tres" id="15_f5ioc"]
+[ext_resource type="Resource" uid="uid://25vndqas4se5" path="res://data/items/pesticide_basic.tres" id="17_w7j7x"]
+[ext_resource type="Resource" uid="uid://boim5wol71lnj" path="res://data/items/herbicide_basic.tres" id="18_m4v6p"]
+[ext_resource type="Resource" uid="uid://pfhvcs7rh3o3" path="res://data/items/fungicide_basic.tres" id="19_yidlm"]
 
 [resource]
 script = ExtResource("2_tb0gs")
 Jobs = Array[ExtResource("1_aduof")]([ExtResource("2_bnsdg")])
 WorkerNamesData = ExtResource("3_md0f1")
+Crops = Array[ExtResource("2_foiff")]([ExtResource("3_c2odd")])
+Seeds = Array[ExtResource("6_c2odd")]([ExtResource("10_avnym")])
+CropProduces = Array[ExtResource("1_y6o84")]([ExtResource("2_avnym")])
+Threats = Array[ExtResource("11_4yj70")]([ExtResource("13_k83px"), ExtResource("14_83y8a"), ExtResource("15_f5ioc")])
+Treatments = Array[ExtResource("12_avnym")]([ExtResource("17_w7j7x"), ExtResource("18_m4v6p"), ExtResource("19_yidlm")])
+Fertilizers = Array[ExtResource("3_csd1v")]([ExtResource("5_8ooys")])
+Tasks = Array[ExtResource("7_5lpjw")]([ExtResource("10_4yj70"), ExtResource("11_avnym")])
 metadata/_custom_type_script = "uid://fthf67bmh82a"

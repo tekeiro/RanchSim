@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TreatmentData" format=3 uid="uid://25vndqas4se5"]
+
+[ext_resource type="Texture2D" uid="uid://din7n8qv5pogf" path="res://assets/tilesets/crop_care.png" id="1_bv8pj"]
+[ext_resource type="Script" uid="uid://cr40yg2lgg71h" path="res://code/Domain/Crop/Data/TreatmentData.cs" id="2_82fh2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjob3"]
+atlas = ExtResource("1_bv8pj")
+region = Rect2(32, 0, 16, 16)
+
+[resource]
+script = ExtResource("2_82fh2")
+SeverityReduction = 450
+ProtectionDays = 2
+HealthPenaltyPerDay = 50
+WaterUseModifierPercent = 150
+NutrientUseModifierPercent = 150
+Icon = SubResource("AtlasTexture_wjob3")
+BuyPrice = 186
+SellPrice = 90
+Id = "TR001"
+DisplayName = "Pesticida"
+metadata/_custom_type_script = "uid://cr40yg2lgg71h"

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="WorkerTaskData" format=3 uid="uid://bwiy7pijxxufy"]
+
+[ext_resource type="Script" uid="uid://dn7whmhvuw8ki" path="res://code/Domain/WorkerOrders/Data/TaskStepData.cs" id="1_y37ct"]
+[ext_resource type="Script" uid="uid://ch5s70jqvpwad" path="res://code/Domain/WorkerOrders/Data/Steps/MoveToStepData.cs" id="2_ajpwc"]
+[ext_resource type="Script" uid="uid://d3clhy6rhcfae" path="res://code/Domain/WorkerOrders/Data/Steps/WorkStepData.cs" id="3_hs0wu"]
+[ext_resource type="Script" uid="uid://celnubk4q0lst" path="res://code/Domain/WorkerOrders/Data/WorkerTaskData.cs" id="4_fi7f2"]
+
+[sub_resource type="Resource" id="Resource_m5sw4"]
+script = ExtResource("2_ajpwc")
+EnergyDecrement = 4
+metadata/_custom_type_script = "uid://ch5s70jqvpwad"
+
+[sub_resource type="Resource" id="Resource_6t8v4"]
+script = ExtResource("3_hs0wu")
+MinsDuration = 5
+AnimName = "till"
+EnergyDecrement = 6
+metadata/_custom_type_script = "uid://d3clhy6rhcfae"
+
+[sub_resource type="Resource" id="Resource_4yj70"]
+script = ExtResource("3_hs0wu")
+Action = 1
+MinsDuration = 6
+AnimName = "plant"
+ParamIndex = 0
+EnergyDecrement = 6
+metadata/_custom_type_script = "uid://d3clhy6rhcfae"
+
+[resource]
+script = ExtResource("4_fi7f2")
+JobsAllowed = Array[int]([0])
+Steps = Array[ExtResource("1_y37ct")]([SubResource("Resource_m5sw4"), SubResource("Resource_6t8v4"), SubResource("Resource_4yj70")])
+Id = "WT001"
+DisplayName = "Arar terreno"
+metadata/_custom_type_script = "uid://celnubk4q0lst"

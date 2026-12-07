@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ThreatData" format=3 uid="uid://bs278qtviawol"]
+
+[ext_resource type="Script" uid="uid://cr6iilwqkhia2" path="res://code/Domain/Crop/Data/ThreatData.cs" id="1_4ft1x"]
+
+[resource]
+script = ExtResource("1_4ft1x")
+Threat = 2
+BaseChance = 800
+InitialSeverity = 300
+SeverityGrowthPerDay = 120
+HealthDamagePerHour = 58
+SpreadChance = 600
+SeasonModifier = Dictionary[int, int]({
+0: 45,
+1: 46,
+2: 58,
+3: 74
+})
+Id = "TH003"
+DisplayName = "Hongos"
+metadata/_custom_type_script = "uid://cr6iilwqkhia2"

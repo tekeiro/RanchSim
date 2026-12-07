@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ProduceData" format=3 uid="uid://ylhuyueasrf1"]
+
+[ext_resource type="Texture2D" uid="uid://b534wr2psqv25" path="res://assets/tilesets/plants.png" id="1_kxu46"]
+[ext_resource type="Script" uid="uid://dth7octg55o1i" path="res://code/Domain/Crop/Data/ProduceData.cs" id="2_lv1s5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4op7"]
+atlas = ExtResource("1_kxu46")
+region = Rect2(0, 0, 16, 16)
+
+[resource]
+script = ExtResource("2_lv1s5")
+Icon = SubResource("AtlasTexture_h4op7")
+BuyPrice = 56
+SellPrice = 32
+Id = "P001"
+DisplayName = "Zanahoria"
+metadata/_custom_type_script = "uid://dth7octg55o1i"

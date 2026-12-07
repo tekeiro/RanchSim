@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ThreatData" format=3 uid="uid://jf6d1fsge08c"]
+
+[ext_resource type="Script" uid="uid://cr6iilwqkhia2" path="res://code/Domain/Crop/Data/ThreatData.cs" id="1_87kb7"]
+
+[resource]
+script = ExtResource("1_87kb7")
+Threat = 1
+BaseChance = 700
+InitialSeverity = 200
+SeverityGrowthPerDay = 250
+HealthDamagePerHour = 80
+SpreadChance = 500
+SeasonModifier = Dictionary[int, int]({
+0: 15,
+1: 56,
+2: 56,
+3: 84
+})
+Id = "TH002"
+DisplayName = "Malas hierbas"
+metadata/_custom_type_script = "uid://cr6iilwqkhia2"

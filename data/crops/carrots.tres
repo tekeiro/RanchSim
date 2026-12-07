@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="CropData" format=3 uid="uid://c6jbw5ov181vb"]
+
+[ext_resource type="Script" uid="uid://bbafwcmgiiuxg" path="res://code/Domain/Common/IntRange.cs" id="1_tc3cb"]
+[ext_resource type="Texture2D" uid="uid://b534wr2psqv25" path="res://assets/tilesets/plants.png" id="2_06xd8"]
+[ext_resource type="Resource" uid="uid://ylhuyueasrf1" path="res://data/crops/produces/carrots.tres" id="3_06xd8"]
+[ext_resource type="Script" uid="uid://yx30oori3700" path="res://code/Domain/Crop/Data/CropStage.cs" id="3_335a5"]
+[ext_resource type="Script" uid="uid://bi48kbwuqp3rv" path="res://code/Domain/Crop/Data/CropData.cs" id="4_7kqsi"]
+
+[sub_resource type="Resource" id="Resource_sp04v"]
+script = ExtResource("1_tc3cb")
+Min = 4
+Max = 8
+metadata/_custom_type_script = "uid://bbafwcmgiiuxg"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6v7o"]
+atlas = ExtResource("2_06xd8")
+region = Rect2(176, 160, 16, 16)
+
+[sub_resource type="Resource" id="Resource_wjob3"]
+script = ExtResource("1_tc3cb")
+Min = 300
+Max = 700
+metadata/_custom_type_script = "uid://bbafwcmgiiuxg"
+
+[sub_resource type="Resource" id="Resource_8xp80"]
+script = ExtResource("1_tc3cb")
+Min = 300
+Max = 700
+metadata/_custom_type_script = "uid://bbafwcmgiiuxg"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2usm5"]
+atlas = ExtResource("2_06xd8")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="Resource" id="Resource_dgwwd"]
+script = ExtResource("3_335a5")
+Sprite = SubResource("AtlasTexture_2usm5")
+GrowPointsToAdvance = 100
+metadata/_custom_type_script = "uid://yx30oori3700"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_06xd8"]
+atlas = ExtResource("2_06xd8")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="Resource" id="Resource_tc3cb"]
+script = ExtResource("3_335a5")
+Sprite = SubResource("AtlasTexture_06xd8")
+GrowPointsToAdvance = 100
+metadata/_custom_type_script = "uid://yx30oori3700"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjob3"]
+atlas = ExtResource("2_06xd8")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="Resource" id="Resource_o6v7o"]
+script = ExtResource("3_335a5")
+Sprite = SubResource("AtlasTexture_wjob3")
+GrowPointsToAdvance = 100
+metadata/_custom_type_script = "uid://yx30oori3700"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tc3cb"]
+atlas = ExtResource("2_06xd8")
+region = Rect2(0, 80, 16, 16)
+
+[sub_resource type="Resource" id="Resource_06xd8"]
+script = ExtResource("3_335a5")
+Sprite = SubResource("AtlasTexture_tc3cb")
+GrowPointsToAdvance = 100
+metadata/_custom_type_script = "uid://yx30oori3700"
+
+[resource]
+script = ExtResource("4_7kqsi")
+BaseGrowthPerHour = 150
+WaterUsePerHour = 160
+NutrientUsePerHour = 180
+MoistureOptimal = SubResource("Resource_wjob3")
+NutrientOptimal = SubResource("Resource_8xp80")
+Stages = Array[ExtResource("3_335a5")]([SubResource("Resource_dgwwd"), SubResource("Resource_tc3cb"), SubResource("Resource_o6v7o"), SubResource("Resource_06xd8")])
+ThreatResistance = Dictionary[int, int]({
+0: 250,
+1: 250,
+2: 250
+})
+AllowedToGrowth = Array[int]([0])
+BaseYield = SubResource("Resource_sp04v")
+DeadSprite = SubResource("AtlasTexture_o6v7o")
+OverripePenaltyPerDay = 60
+OverripeNeglectPerDay = 69
+MaxDaysReady = 3
+Produce = ExtResource("3_06xd8")
+Id = "C001"
+DisplayName = "Zanahorias"
+metadata/_custom_type_script = "uid://bi48kbwuqp3rv"

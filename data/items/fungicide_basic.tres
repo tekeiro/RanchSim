@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="TreatmentData" format=3 uid="uid://pfhvcs7rh3o3"]
+
+[ext_resource type="Texture2D" uid="uid://din7n8qv5pogf" path="res://assets/tilesets/crop_care.png" id="1_fqi7e"]
+[ext_resource type="Script" uid="uid://cr40yg2lgg71h" path="res://code/Domain/Crop/Data/TreatmentData.cs" id="2_ruy02"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4yj70"]
+atlas = ExtResource("1_fqi7e")
+region = Rect2(96, 0, 16, 16)
+
+[resource]
+script = ExtResource("2_ruy02")
+Target = 2
+SeverityReduction = 650
+ProtectionDays = 3
+HealthPenaltyPerDay = 163
+WaterUseModifierPercent = 189
+NutrientUseModifierPercent = 168
+Icon = SubResource("AtlasTexture_4yj70")
+BuyPrice = 175
+SellPrice = 90
+Id = "TR003"
+DisplayName = "Fungicida"
+metadata/_custom_type_script = "uid://cr40yg2lgg71h"
