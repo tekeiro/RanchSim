@@ -60,7 +60,7 @@ public class WorkerTaskSystem
         var jobs = task.Data.JobsAllowed;
         
         var bestCandidate = workerSystem.Hired
-            .FirstOrDefault(worker => worker.Status == WorkerStatus.Idle
+            .FirstOrDefault(worker => !worker.IsWorking
                     && jobs.Contains(worker.Job.JobType));
         
         if (bestCandidate != null)

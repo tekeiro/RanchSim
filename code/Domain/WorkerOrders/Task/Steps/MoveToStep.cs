@@ -1,28 +1,36 @@
+using System.Linq;
+using Godot;
 
 
 public class MoveToStep : TaskStep
 {
-    public const float NEAR_THRESHOLD_DISTANCE = 100f;
+    private bool noRoute = false;
 
-
-    public override void Begin(Worker worker, WorkerTask task)
+    protected override void OnBegin(Worker worker, WorkerTask task)
     {
-        var target = task.TargetCell;
-        if (task.TargetCell != null)
+        noRoute = false;
+        if (task.TargetCell is not Vector2I targetCell)
+            return;                                  // sin destino: el paso se completa en Tick
+
+        var route = task.TaskServices.FindPathForWorker(worker.Position, targetCell).ToList();
+        if (route.Count == 0)
         {
-            var targetRoute = task.TaskServices.FindPathForWorker(worker.Position, (Godot.Vector2I)task.TargetCell);
-            worker.StartMovingToTarget(targetRoute);
+            noRoute = true;                          // celda inalcanzable (bloqueada o fuera del mapa)
+            return;
         }
+        worker.StartMovingToTarget(route);
     }
 
-    public override StepResult Tick(Worker worker, WorkerTask task, int minutes)
+    public override StepResult Tick(Worker worker, WorkerTask task, double minutes)
     {
-        var target = task.TaskServices.CellToLocal((Godot.Vector2I) task.TargetCell);
-        var distance = worker.Position.DistanceTo(target);
-        if (distance <= NEAR_THRESHOLD_DISTANCE)
-        {
+        if (noRoute)
+            return StepResult.GivenUp;
+
+        // La ruta termina en el centro de la celda objetivo:
+        // cuando el trabajador la ha recorrido entera, ha llegado.
+        if (!worker.IsMoving)
             return FireCompleted();
-        }
+
         return StepResult.Pending;
     }
 

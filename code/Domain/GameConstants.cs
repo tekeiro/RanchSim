@@ -7,6 +7,10 @@ public static class GameConstants
 
     public const int STAT_MAX = 1000;
 
+    // ===================== TRABAJADORES =====================
+    /// <summary>Velocidad al caminar, en celdas por minuto de juego.</summary>
+    public const float WORKER_WALK_CELLS_PER_MINUTE = 2f;
+
     // ===================== CULTIVOS =====================
     /// <summary>Puntos de Care que se pierden por cada punto fuera del rango óptimo.</summary>
     public const int CARE_PENALTY_PER_POINT_OUT_OF_RANGE = 3;

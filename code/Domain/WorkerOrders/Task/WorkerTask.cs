@@ -28,7 +28,10 @@ public class WorkerTask
     {
         get
         {
-            if (Status == WorkerTaskStatus.Pending && CurrentStepIndex >= 0)
+            // Pending (aún sin trabajador o soltada a medias) y Doing tienen paso actual;
+            // Completed y Cancelled no.
+            bool active = Status == WorkerTaskStatus.Pending || Status == WorkerTaskStatus.Doing;
+            if (active && CurrentStepIndex >= 0 && CurrentStepIndex < steps.Count)
             {
                 return steps[CurrentStepIndex];
             }
