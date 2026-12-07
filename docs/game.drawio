@@ -1527,6 +1527,14 @@
         <mxCell id="kdalIUyWYcT6j-RDeDB6-65" parent="mQRONEgQuG9Ek0ev_wMd-1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;recursiveResize=0;container=1;collapsible=0;width=160;" value="Definicion Tasks" vertex="1">
           <mxGeometry height="670" width="910" x="990" y="16" as="geometry" />
         </mxCell>
+        <mxCell id="mkgkgbsm5hV5OTCXe466-1" edge="1" parent="kdalIUyWYcT6j-RDeDB6-65" source="kdalIUyWYcT6j-RDeDB6-4" style="edgeStyle=none;html=1;" target="mkgkgbsm5hV5OTCXe466-0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mkgkgbsm5hV5OTCXe466-2" connectable="0" parent="mkgkgbsm5hV5OTCXe466-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;" value="Type" vertex="1">
+          <mxGeometry relative="1" x="-0.3304" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
         <mxCell id="kdalIUyWYcT6j-RDeDB6-4" parent="kdalIUyWYcT6j-RDeDB6-65" style="swimlane;swimlaneCorners=1;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&amp;lt;&amp;lt;Resource&amp;gt;&amp;gt;&lt;div&gt;WorkerTaskData&lt;/div&gt;" vertex="1">
           <mxGeometry height="100" width="220" x="70" y="46" as="geometry" />
         </mxCell>
@@ -1639,6 +1647,9 @@
         </mxCell>
         <mxCell id="kdalIUyWYcT6j-RDeDB6-63" edge="1" parent="kdalIUyWYcT6j-RDeDB6-65" source="kdalIUyWYcT6j-RDeDB6-57" style="edgeStyle=none;html=1;" target="kdalIUyWYcT6j-RDeDB6-62">
           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mkgkgbsm5hV5OTCXe466-0" parent="kdalIUyWYcT6j-RDeDB6-65" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;text-decoration:underline;&quot;&gt;&lt;b&gt;TaskType&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:8px;&quot;&gt;TILL_CROP&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:8px;&quot;&gt;PLANT&lt;/p&gt;" vertex="1">
+          <mxGeometry height="90" width="160" x="480" y="174" as="geometry" />
         </mxCell>
         <mxCell id="kdalIUyWYcT6j-RDeDB6-73" parent="mQRONEgQuG9Ek0ev_wMd-1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;text-decoration:underline;&quot;&gt;&lt;b&gt;TaskStepStatus&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:8px;&quot;&gt;PENDING&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:8px;&quot;&gt;DOING&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:8px;&quot;&gt;DONE&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:8px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
           <mxGeometry height="90" width="160" x="60" y="870" as="geometry" />

@@ -9,7 +9,7 @@ public class MapSystem
 
     public const int CELL_WIDTH = 16;
     public const int CELL_HEIGHT = 16;
-
+    public const float SOFTBLOCK_WEIGHT_FACTOR = 100f;
 
     private AStarGrid2D grid;
     private Dictionary<Vector2I, Cell> cells;
@@ -73,12 +73,38 @@ public class MapSystem
     public void SetCell(Vector2I cellPos, Cell cell)
     {
         cells[cellPos] = cell;
+        UpdateCellType(cellPos, cell);
+    }
+
+    private void UpdateCellType(Vector2I cellPos, Cell cell)
+    {
         switch(cell.Type)
         {
             case CellType.Blocks:
                 grid.SetPointSolid(cellPos, true);
                 break;
+            case CellType.SoftBlock:
+                grid.SetPointWeightScale(cellPos, SOFTBLOCK_WEIGHT_FACTOR);
+                break;
         }
     }
+
+    public void SetCropCell(Vector2I cellPos)
+    {
+        var existingCell = GetCell(cellPos);
+        if (existingCell != null)
+        {
+            existingCell.SetAsCrop();
+        }
+        else
+        {
+            existingCell = Cell.NewSandCell();
+            existingCell.SetAsCrop();
+            SetCell(cellPos, existingCell);
+        }
+        UpdateCellType(cellPos, existingCell);
+    }
+
+    
 
 }

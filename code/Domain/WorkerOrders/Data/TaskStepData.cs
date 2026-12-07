@@ -1,5 +1,6 @@
 using Godot;
 
+[GlobalClass]
 public abstract partial class TaskStepData : Resource
 {
     [Export]

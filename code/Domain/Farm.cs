@@ -21,6 +21,7 @@ public partial class Farm : Node
 	public EconomicsSystem Economics {get; private set;} = null!;
 	public MapSystem MapSystem {get; private set;} = null!;
 	public CropSystem CropSystem { get; private set; } = null!;
+	public WorkerTaskSystem TaskSystem {get; private set;} = null!;
 
 
 	/// <summary>
@@ -42,6 +43,8 @@ public partial class Farm : Node
 		WorkerSystem = new WorkerSystem(database.WorkerNamesData,
 			jobsCatalog, Fork(), Economics, TimeSystem, MapSystem);
 		CropSystem = new CropSystem(database, Fork(), TimeSystem);
+		
+		TaskSystem = new WorkerTaskSystem(this);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

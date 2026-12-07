@@ -25,11 +25,14 @@ public class WorkerTaskSystem
 
     public WorkerTaskSystem(Farm farm)
     {
+        var taskCatalog = new Catalog<WorkerTaskData>(farm.database.Tasks);
+
         mapSystem = farm.MapSystem;
         workerSystem = farm.WorkerSystem;
         cropSystem = farm.CropSystem;
+
         TaskServices = new TaskServices(farm.MapSystem);
-        Factory = new WorkerTaskFactory(this);
+        Factory = new WorkerTaskFactory(this, taskCatalog);
         
         SubscribeToWorkerIdleEvents();
     }
@@ -74,7 +77,26 @@ public class WorkerTaskSystem
 
     private void OnTaskStepCompleted(TaskStep step, WorkerTask task)
     {
-        // TODO Segun las acciones pendientes, el sistema debera completar los trabajos llamando a los sistemas correspondientes
+        Vector2I cellPos;
+
+        if (step is WorkStep workStep)
+        {
+            switch (workStep.Data.Action)
+            {
+                case WorkStepActions.TillCrop:      
+                    cellPos = (Vector2I) task.TargetCell;  
+                    cropSystem.Till(cellPos);
+                    mapSystem.SetCropCell(cellPos);
+                    break;
+                case WorkStepActions.Plant:
+                    cellPos = (Vector2I) task.TargetCell;
+                    var crop = task.TaskParams.FirstOrDefault()?.Crop ?? null;
+                    cropSystem.Plant(cellPos, crop);
+                    // TODO Economics system, buy seed cuesta dinero
+                    break;
+            }
+        }
+        
     }
 
     private void OnWorkerTaskCompleted(WorkerTask task)

@@ -26,5 +26,8 @@ public partial class GameDatabase : Resource
 
 	[Export]
 	public Godot.Collections.Array<FertilizerData> Fertilizers {get; set;} = new();
+
+	[Export]
+	public Godot.Collections.Array<WorkerTaskData> Tasks {get; set;} = new();
 	
 }

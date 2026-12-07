@@ -15,5 +15,6 @@ public enum CellType
 {
     None,
     Blocks,
+    SoftBlock,
     AccessPoint,
 }
