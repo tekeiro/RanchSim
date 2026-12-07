@@ -38,19 +38,21 @@ public class WorkerTaskFactory
         return task;
     }
 
-    public WorkerTask TillPlot(Vector2I cell)
+    
+    //  ======================  FACTORY  ==================================
+    public WorkerTask TillPlot(Vector2I cell, SeedData seed)
     {
         return CreateAndQueueTask(new WorkerTask(
             taskSystem, GetTaskDataByType(TaskType.TillPlot), 
-                cell, Empty()
+                cell, ListOf(TaskParam.FromSeed(seed))
         ));
     }
 
-    public WorkerTask PlantCrop(Vector2I cell, CropData crop)
+    public WorkerTask PlantCrop(Vector2I cell, SeedData seed)
     {
         return CreateAndQueueTask(new WorkerTask(
             taskSystem, GetTaskDataByType(TaskType.PlantCrop), 
-                cell, ListOf(TaskParam.FromCrop(crop))
+                cell, ListOf(TaskParam.FromSeed(seed))
         ));
     }
 

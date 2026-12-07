@@ -7,7 +7,7 @@ public class WorkStep : TaskStep
     /// <summary>Minutos de trabajo que faltan. double: cada frame llegan fracciones de minuto.</summary>
     public double MinutesCounter {get; private set;} = 0;
 
-    public WorkStep(WorkStepData data)
+    public WorkStep(WorkStepData data) : base(data)
     {
         Data = data;
         MinutesCounter = data.MinsDuration;
@@ -18,7 +18,7 @@ public class WorkStep : TaskStep
         // No se reinicia MinutesCounter: si otro trabajador lo retoma, sigue donde se quedó.
     }
 
-    public override StepResult Tick(Worker worker, WorkerTask task, double minutes)
+    public override StepResult OnTick(Worker worker, WorkerTask task, double minutes)
     {
         MinutesCounter -= minutes;
         if (MinutesCounter <= 0)

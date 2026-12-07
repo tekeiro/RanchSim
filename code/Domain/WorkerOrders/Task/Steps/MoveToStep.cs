@@ -6,6 +6,8 @@ public class MoveToStep : TaskStep
 {
     private bool noRoute = false;
 
+    public MoveToStep(MoveToStepData data) : base(data) {}
+
     protected override void OnBegin(Worker worker, WorkerTask task)
     {
         noRoute = false;
@@ -21,7 +23,7 @@ public class MoveToStep : TaskStep
         worker.StartMovingToTarget(route);
     }
 
-    public override StepResult Tick(Worker worker, WorkerTask task, double minutes)
+    public override StepResult OnTick(Worker worker, WorkerTask task, double minutes)
     {
         if (noRoute)
             return StepResult.GivenUp;

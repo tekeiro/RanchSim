@@ -78,6 +78,11 @@ public class Worker
         UpdateStatus();                     // 3. Estado para la animación (y evento Idle)
     }
 
+    public void DecrementEnergy(int amount)
+    {
+        Energy -= amount;
+    }
+
 
     //  ====================  1. MOVIMIENTO  =========================
     private void UpdateMovement(double gameDeltaMinutes)

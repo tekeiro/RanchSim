@@ -61,7 +61,7 @@ public class WorkerTask
         {
             TaskStep step = stepData switch
             {
-                MoveToStepData => new MoveToStep(),
+                MoveToStepData moveStepData => new MoveToStep(moveStepData),
                 WorkStepData workStepData => new WorkStep(workStepData),
                 _ => throw new NotSupportedException(
                     $"Tipo de paso no soportado: {stepData.GetType().Name}")
