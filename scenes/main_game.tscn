@@ -63,9 +63,10 @@ Farm = NodePath("../Farm")
 WorkerGhostScene = ExtResource("4_nqdth")
 TillPlotScene = ExtResource("5_sp04v")
 
-[node name="UI_container" type="CanvasLayer" parent="." unique_id=1206522279 node_paths=PackedStringArray("Farm")]
+[node name="UI_container" type="CanvasLayer" parent="." unique_id=1206522279 node_paths=PackedStringArray("Farm", "mapInteraction")]
 script = ExtResource("3_wi4c7")
 Farm = NodePath("../Farm")
+mapInteraction = NodePath("../MapInteraction")
 
 [node name="FullRect" type="MarginContainer" parent="UI_container" unique_id=1355027737]
 anchors_preset = 15
@@ -107,21 +108,24 @@ mouse_filter = 2
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_70vka")
 
-[node name="ButtonsBar" type="HBoxContainer" parent="UI_container/FullRect/VBoxContainer/BottomBar" unique_id=885625754]
+[node name="hotbarBtns" type="HBoxContainer" parent="UI_container/FullRect/VBoxContainer/BottomBar" unique_id=885625754]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 alignment = 1
 
-[node name="hireWorkersAction" parent="UI_container/FullRect/VBoxContainer/BottomBar/ButtonsBar" unique_id=320872093 instance=ExtResource("3_d2op2")]
+[node name="hireWorkersAction" parent="UI_container/FullRect/VBoxContainer/BottomBar/hotbarBtns" unique_id=320872093 instance=ExtResource("3_d2op2")]
 unique_name_in_owner = true
 layout_mode = 2
 stretch_mode = 5
 IconTexture = ExtResource("4_0rdsr")
 
-[node name="tillPlot" parent="UI_container/FullRect/VBoxContainer/BottomBar/ButtonsBar" unique_id=2089276173 instance=ExtResource("3_d2op2")]
+[node name="tillPlot" parent="UI_container/FullRect/VBoxContainer/BottomBar/hotbarBtns" unique_id=2089276173 instance=ExtResource("3_d2op2")]
+unique_name_in_owner = true
 layout_mode = 2
 stretch_mode = 5
 IconTexture = SubResource("AtlasTexture_o6v7o")
+Action = 1
 
 [node name="HireWorkersWindow" parent="UI_container" unique_id=750266160 node_paths=PackedStringArray("mapInteraction") instance=ExtResource("5_ipu61")]
 unique_name_in_owner = true

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Godot;
 
 public class WorkerTaskSystem
@@ -97,9 +98,8 @@ public class WorkerTaskSystem
                     break;
                 case WorkStepActions.Plant:
                     cellPos = (Vector2I) task.TargetCell;
-                    var crop = task.TaskParams.FirstOrDefault()?.Crop ?? null;
-                    cropSystem.Plant(cellPos, crop);
-                    // TODO Economics system, buy seed cuesta dinero
+                    var seed = task.TaskParams[workStep.Data.ParamIndex].Item as SeedData;
+                    cropSystem.Plant(cellPos, seed.Crop);
                     break;
             }
         }
@@ -108,11 +108,10 @@ public class WorkerTaskSystem
 
     private void OnWorkerTaskCompleted(WorkerTask task)
     {
-        
-        // TODO La tarea es borrada al final
         assigned.Remove(task);
         if (task.TargetCell != null)
             tasksGhosts.Remove((Vector2I) task.TargetCell);
+        TaskCompleted?.Invoke(task);
     }
     
 

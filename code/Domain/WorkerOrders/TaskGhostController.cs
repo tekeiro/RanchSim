@@ -59,8 +59,8 @@ public partial class TaskGhostController : Node2D
 		if (task.TargetCell != null)
 		{
 			var cellPos = (Vector2I) task.TargetCell;
-			nodes[cellPos]?.QueueFree();
-			nodes.Remove(cellPos);
+			if (nodes.Remove(cellPos, out var node))
+				node.QueueFree();
 		}
 	}
 
@@ -69,8 +69,8 @@ public partial class TaskGhostController : Node2D
 		if (task.TargetCell != null)
 		{
 			var cellPos = (Vector2I) task.TargetCell;
-			nodes[cellPos]?.QueueFree();
-			nodes.Remove(cellPos);
+			if (nodes.Remove(cellPos, out var node))
+				node.QueueFree();
 		}
 	}
 

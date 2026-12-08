@@ -10,7 +10,7 @@ public partial class UiContainer : CanvasLayer
 	public MapInteraction mapInteraction {get; set;} = null;
 
 	// ----- HOTBARS
-	private HotbarActionBtn hireWorkersBtn;
+	private HBoxContainer hotbarBtns;
 	// ----- MODALES
 	private HireWorkersWindow hireWorkersModal;
 	// ------------------------------
@@ -19,8 +19,14 @@ public partial class UiContainer : CanvasLayer
 	public override void _Ready()
 	{
 		// ----- HOTBARS
-		hireWorkersBtn = GetNode<HotbarActionBtn>("%hireWorkersAction");
-		hireWorkersBtn.ActionPressed += OnHotbarActionPressed;
+		hotbarBtns = GetNode<HBoxContainer>("%hotbarBtns");
+		foreach(var node in hotbarBtns.GetChildren())
+		{
+			if (node is HotbarActionBtn hotbarAction)
+			{
+				hotbarAction.ActionPressed += OnHotbarActionPressed;
+			}
+		}
 		// ----- MODALES
 		hireWorkersModal = GetNode<HireWorkersWindow>("%HireWorkersWindow");
 		hireWorkersModal.Init(Farm);
@@ -30,7 +36,13 @@ public partial class UiContainer : CanvasLayer
 
 	public override void _ExitTree()
 	{
-		hireWorkersBtn.ActionPressed -= OnHotbarActionPressed;
+		foreach(var node in hotbarBtns.GetChildren())
+		{
+			if (node is HotbarActionBtn hotbarAction)
+			{
+				hotbarAction.ActionPressed -= OnHotbarActionPressed;
+			}
+		}
 	}
 
 	private void OnHotbarActionPressed(HotbarActions actions)
