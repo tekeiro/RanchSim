@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://bjdbmurj86lpp" path="res://assets/ui/controls/ui_time.tscn" id="9_o6v7o"]
 [ext_resource type="Texture2D" uid="uid://b534wr2psqv25" path="res://assets/tilesets/plants.png" id="12_wjob3"]
 [ext_resource type="Texture2D" uid="uid://babqj4n2x6mx" path="res://assets/tilesets/ground.png" id="16_vnsdt"]
+[ext_resource type="PackedScene" uid="uid://ef632h2kondv" path="res://assets/ui/controls/modals/buy_seeds/buy_seeds_modal.tscn" id="19_5luka"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2l77h"]
 
@@ -138,4 +139,10 @@ Action = 2
 
 [node name="HireWorkersWindow" parent="UI_container" unique_id=750266160 node_paths=PackedStringArray("mapInteraction") instance=ExtResource("5_ipu61")]
 unique_name_in_owner = true
+visible = false
 mapInteraction = NodePath("../../MapInteraction")
+Title = ""
+
+[node name="BuySeedsWindow" parent="UI_container" unique_id=619201105 instance=ExtResource("19_5luka")]
+unique_name_in_owner = true
+visible = false
