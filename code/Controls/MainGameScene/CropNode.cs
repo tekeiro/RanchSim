@@ -14,6 +14,8 @@ public partial class CropNode : Node2D
 	public void Init(FarmPlot theFarmPlot)
 	{
 		farmPlot = theFarmPlot;
+		farmPlot.PlotChanged += OnPlotChanged;
+		OnPlotChanged(farmPlot);
 	}
 
 
@@ -22,13 +24,14 @@ public partial class CropNode : Node2D
 	{
 		PlotSprite = GetNode<Sprite2D>("%Plot");
 		CropSprite = GetNode<Sprite2D>("%Crop");
-		farmPlot.PlotChanged += OnPlotChanged;
-		OnPlotChanged(farmPlot);
 	}
 
 	public override void _ExitTree()
 	{
-		farmPlot.PlotChanged -= OnPlotChanged;
+		if (farmPlot != null)
+		{
+			farmPlot.PlotChanged -= OnPlotChanged;
+		}
 	}
 
 	private void OnPlotChanged(FarmPlot plot)

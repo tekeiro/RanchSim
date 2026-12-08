@@ -18,7 +18,7 @@ metadata/_custom_type_script = "uid://ch5s70jqvpwad"
 [sub_resource type="Resource" id="Resource_6t8v4"]
 script = ExtResource("3_hs0wu")
 MinsDuration = 5
-AnimName = "till"
+AnimName = "dig"
 EnergyDecrement = 6
 metadata/_custom_type_script = "uid://d3clhy6rhcfae"
 

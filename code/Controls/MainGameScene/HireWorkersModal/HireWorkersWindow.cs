@@ -33,7 +33,6 @@ public partial class HireWorkersWindow : ModalBase
 	}
 
 	public event Action<Worker> WorkerSelectedToHire;
-	// El antiguo evento "Cancel" ahora es "Cancelled" (heredado de ModalBase)
 
 
 	public void Init(Farm _farm)

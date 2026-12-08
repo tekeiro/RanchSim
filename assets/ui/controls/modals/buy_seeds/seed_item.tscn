@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dth4x76a8df2w"]
+
+[ext_resource type="PackedScene" uid="uid://lfimgowgek8" path="res://assets/ui/controls/btn_slot_color2.tscn" id="1_w6ao3"]
+[ext_resource type="Script" uid="uid://cc1my55r8rsfm" path="res://code/Controls/MainGameScene/BuySeedsModal/SeedGridItem.cs" id="2_5dd8v"]
+
+[node name="btn" unique_id=676273235 instance=ExtResource("1_w6ao3")]
+script = ExtResource("2_5dd8v")

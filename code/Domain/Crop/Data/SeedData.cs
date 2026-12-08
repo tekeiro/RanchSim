@@ -11,4 +11,9 @@ public partial class SeedData : ItemData
     public CropData Crop { get; set; } = null!;
 
 
+    public bool IsAllowedInSeason(Season season)
+    {
+        return AllowedSeasons.Contains(season);
+    }
+
 }

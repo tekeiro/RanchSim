@@ -13,6 +13,7 @@ public partial class UiContainer : CanvasLayer
 	private HBoxContainer hotbarBtns;
 	// ----- MODALES
 	private HireWorkersWindow hireWorkersModal;
+	private BuySeedsModal buySeedsModal;
 	// ------------------------------
 
 	// Called when the node enters the scene tree for the first time.
@@ -31,6 +32,9 @@ public partial class UiContainer : CanvasLayer
 		hireWorkersModal = GetNode<HireWorkersWindow>("%HireWorkersWindow");
 		hireWorkersModal.Init(Farm);
 		hireWorkersModal.Hide();
+		// ---- buy seeds ---
+		buySeedsModal = GetNode<BuySeedsModal>("%BuySeedsWindow");
+		buySeedsModal.Hide();
 		// ------------------------------
 	}
 
@@ -56,6 +60,7 @@ public partial class UiContainer : CanvasLayer
 				mapInteraction.BeginTillPlot();
 				break;
 			case HotbarActions.PlantCrops:
+				buySeedsModal.ShowModal();
 				break;
 		}
 	}

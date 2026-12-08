@@ -14,6 +14,8 @@ public partial class MapInteraction : Node2D
 	
 	[Export] public PackedScene TillPlotScene {get; set;} = null;
 
+	[Export] public PackedScene SeedGhostScene {get; set;} = null;
+
 	public IMapTool? ActiveTool {get; private set;} = null;
 	private Vector2I? hoveredCell;
 
@@ -25,6 +27,8 @@ public partial class MapInteraction : Node2D
 		=> SetTool(new PlaceWorkerTool(candidate, Farm.WorkerSystem, Farm.MapSystem, WorkerGhostScene));
 	public void BeginTillPlot()
 		=> SetTool(new TillPlotTool(Farm, TillPlotScene));
+	public void BeginPlantCrop(SeedData seed)
+		=> SetTool(new PlantCropTool(Farm, seed, SeedGhostScene));
 
 	// ========================  MAP TOOL FACTORY =======================================
 

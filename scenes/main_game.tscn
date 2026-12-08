@@ -14,11 +14,12 @@
 [ext_resource type="PackedScene" uid="uid://c5mk3govevoxp" path="res://assets/ui/controls/modals/hire_workers/hire_workers_window.tscn" id="5_ipu61"]
 [ext_resource type="PackedScene" uid="uid://bn00xekexk2yu" path="res://assets/ui/controls/farm_plot.tscn" id="5_sp04v"]
 [ext_resource type="Script" uid="uid://de54sdchasvb2" path="res://code/Domain/WorkerOrders/TaskGhostController.cs" id="7_ihbck"]
-[ext_resource type="PackedScene" uid="uid://bvd4vejfjmp0o" path="res://assets/ui/controls/task_ghost.tscn" id="8_vnsdt"]
+[ext_resource type="PackedScene" uid="uid://bvd4vejfjmp0o" path="res://assets/ui/controls/ghosts/task_ghost.tscn" id="8_vnsdt"]
 [ext_resource type="PackedScene" uid="uid://bjdbmurj86lpp" path="res://assets/ui/controls/ui_time.tscn" id="9_o6v7o"]
 [ext_resource type="Texture2D" uid="uid://b534wr2psqv25" path="res://assets/tilesets/plants.png" id="12_wjob3"]
 [ext_resource type="Texture2D" uid="uid://babqj4n2x6mx" path="res://assets/tilesets/ground.png" id="16_vnsdt"]
 [ext_resource type="PackedScene" uid="uid://ef632h2kondv" path="res://assets/ui/controls/modals/buy_seeds/buy_seeds_modal.tscn" id="19_5luka"]
+[ext_resource type="PackedScene" uid="uid://dth4x76a8df2w" path="res://assets/ui/controls/modals/buy_seeds/seed_item.tscn" id="20_yu8cv"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2l77h"]
 
@@ -68,6 +69,7 @@ Ground = NodePath("../Map/Ground")
 Farm = NodePath("../Farm")
 WorkerGhostScene = ExtResource("4_nqdth")
 TillPlotScene = ExtResource("5_sp04v")
+SeedGhostScene = ExtResource("8_vnsdt")
 
 [node name="UI_container" type="CanvasLayer" parent="." unique_id=1206522279 node_paths=PackedStringArray("Farm", "mapInteraction")]
 script = ExtResource("3_wi4c7")
@@ -143,6 +145,9 @@ visible = false
 mapInteraction = NodePath("../../MapInteraction")
 Title = ""
 
-[node name="BuySeedsWindow" parent="UI_container" unique_id=619201105 instance=ExtResource("19_5luka")]
+[node name="BuySeedsWindow" parent="UI_container" unique_id=619201105 node_paths=PackedStringArray("Farm", "mapInteraction") instance=ExtResource("19_5luka")]
 unique_name_in_owner = true
 visible = false
+Farm = NodePath("../../Farm")
+SeedItem = ExtResource("20_yu8cv")
+mapInteraction = NodePath("../../MapInteraction")

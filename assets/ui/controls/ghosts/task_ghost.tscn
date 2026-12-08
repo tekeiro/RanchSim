@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bvd4vejfjmp0o"]
 
-[ext_resource type="Script" uid="uid://c6rllmtyw1j2l" path="res://code/Controls/MainGameScene/TaskGhostNode.cs" id="1_g301y"]
+[ext_resource type="Script" uid="uid://c6rllmtyw1j2l" path="res://code/Controls/MainGameScene/GhostNodes/TaskGhostNode.cs" id="1_g301y"]
 [ext_resource type="Material" uid="uid://dtb8ruapg1358" path="res://assets/shaders/ghost_blueprint.tres" id="2_b4dcn"]
 
 [node name="TaskGhostRoot" type="Node2D" unique_id=477807919]

@@ -62,7 +62,7 @@ public partial class WorkersController : Node2D
 		{
 			animatedSprite.GlobalPosition = worker.Position;
 			var animName = $"{GetAnimName(worker)}_{GetGenre(worker)}_{GetOrientation(worker)}";
-			GD.Print($"For worker {worker.Name} anim playing {animName}");
+			// GD.Print($"For worker {worker.Name} anim playing {animName}");
 			animatedSprite.Play(animName);
 		}
 	}

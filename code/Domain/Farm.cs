@@ -16,13 +16,15 @@ public partial class Farm : Node
 	[Export]
 	public GameDatabase database = null;
 
+
+	public GameDatabase Database => database;
+
 	public WorkerSystem WorkerSystem {get; private set; } = null!;
 	public TimeSystem TimeSystem { get; private set; } = null!;
 	public EconomicsSystem Economics {get; private set;} = null!;
 	public MapSystem MapSystem {get; private set;} = null!;
 	public CropSystem CropSystem { get; private set; } = null!;
 	public WorkerTaskSystem TaskSystem {get; private set;} = null!;
-
 
 	/// <summary>
 	/// Create a child RandomNumberGenerator for each system
