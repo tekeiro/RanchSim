@@ -17,14 +17,19 @@
 [ext_resource type="PackedScene" uid="uid://bvd4vejfjmp0o" path="res://assets/ui/controls/task_ghost.tscn" id="8_vnsdt"]
 [ext_resource type="PackedScene" uid="uid://bjdbmurj86lpp" path="res://assets/ui/controls/ui_time.tscn" id="9_o6v7o"]
 [ext_resource type="Texture2D" uid="uid://b534wr2psqv25" path="res://assets/tilesets/plants.png" id="12_wjob3"]
+[ext_resource type="Texture2D" uid="uid://babqj4n2x6mx" path="res://assets/tilesets/ground.png" id="16_vnsdt"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2l77h"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_70vka"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o6v7o"]
+atlas = ExtResource("16_vnsdt")
+region = Rect2(16, 336, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnsdt"]
 atlas = ExtResource("12_wjob3")
-region = Rect2(256, 64, 16, 16)
+region = Rect2(256, 80, 16, 16)
 
 [node name="Root" type="Node2D" unique_id=380882732]
 
@@ -124,6 +129,12 @@ layout_mode = 2
 stretch_mode = 5
 IconTexture = SubResource("AtlasTexture_o6v7o")
 Action = 1
+
+[node name="plantCrops" parent="UI_container/FullRect/VBoxContainer/BottomBar/hotbarBtns" unique_id=71045249 instance=ExtResource("3_d2op2")]
+layout_mode = 2
+stretch_mode = 5
+IconTexture = SubResource("AtlasTexture_vnsdt")
+Action = 2
 
 [node name="HireWorkersWindow" parent="UI_container" unique_id=750266160 node_paths=PackedStringArray("mapInteraction") instance=ExtResource("5_ipu61")]
 unique_name_in_owner = true
