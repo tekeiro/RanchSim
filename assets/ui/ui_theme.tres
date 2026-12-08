@@ -1,0 +1,19 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="StyleBox" path="res://assets/ui/styles/9patch_book.tres" id="1_book"]
+[ext_resource type="StyleBox" path="res://assets/ui/styles/9patch_book_page.tres" id="2_page"]
+[ext_resource type="StyleBox" path="res://assets/ui/styles/9patch_border_lazo.tres" id="3_lazo"]
+
+[resource]
+Label/colors/font_color = Color(0.32, 0.21, 0.15, 1)
+BookPanel/base_type = &"PanelContainer"
+BookPanel/styles/panel = ExtResource("1_book")
+PagePanel/base_type = &"PanelContainer"
+PagePanel/styles/panel = ExtResource("2_page")
+ListPanel/base_type = &"PanelContainer"
+ListPanel/styles/panel = ExtResource("3_lazo")
+ListScroll/base_type = &"ScrollContainer"
+ListScroll/styles/panel = ExtResource("3_lazo")
+TitleLabel/base_type = &"Label"
+TitleLabel/colors/font_color = Color(0.18, 0.2, 0.45, 1)
+TitleLabel/font_sizes/font_size = 18

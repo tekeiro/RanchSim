@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://code/Controls/Modals/ModalBase.cs" id="1_script"]
+[ext_resource type="Theme" path="res://assets/ui/ui_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/btn_ok_normal.tres" id="3_ok"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/btn_ok_pressed.tres" id="4_okp"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/btn_cancel_normal.tres" id="5_cancel"]
+[ext_resource type="Texture2D" path="res://assets/ui/buttons/btn_cancel_pressed.tres" id="6_cancelp"]
+
+[node name="ModalBook" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_script")
+Title = "Title"
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.35)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CenterContainer"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(480, 360)
+layout_mode = 2
+theme_type_variation = &"BookPanel"
+
+[node name="Pages" type="HBoxContainer" parent="CenterContainer/Panel"]
+layout_mode = 2
+
+[node name="LeftPage" type="VBoxContainer" parent="CenterContainer/Panel/Pages"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="lbTitle" type="Label" parent="CenterContainer/Panel/Pages/LeftPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Title"
+
+[node name="LeftContent" type="VBoxContainer" parent="CenterContainer/Panel/Pages/LeftPage"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PageSpacer" type="Control" parent="CenterContainer/Panel/Pages"]
+custom_minimum_size = Vector2(38, 0)
+layout_mode = 2
+
+[node name="RightPage" type="VBoxContainer" parent="CenterContainer/Panel/Pages"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="RightContent" type="VBoxContainer" parent="CenterContainer/Panel/Pages/RightPage"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="footerButtons" type="HBoxContainer" parent="CenterContainer/Panel/Pages/RightPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="btnOk" type="TextureButton" parent="CenterContainer/Panel/Pages/RightPage/footerButtons"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("3_ok")
+texture_pressed = ExtResource("4_okp")
+
+[node name="btnCancel" type="TextureButton" parent="CenterContainer/Panel/Pages/RightPage/footerButtons"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+texture_normal = ExtResource("5_cancel")
+texture_pressed = ExtResource("6_cancelp")
