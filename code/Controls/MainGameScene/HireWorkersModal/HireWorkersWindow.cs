@@ -2,7 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
-public partial class HireWorkersWindow : Control
+public partial class HireWorkersWindow : ModalBase
 {
 	[Export]
 	public PackedScene WorkerItem {get; set;} = null;
@@ -15,8 +15,6 @@ public partial class HireWorkersWindow : Control
 
 	private HBoxContainer lstJobs;
 	private VBoxContainer lstWorkers;
-	private TextureButton btnOk;
-	private TextureButton btnCancel;
 	private Label lbWorkerName;
 	private Label lbWorkerSalary;
 	private TextureRect workerIcon;
@@ -30,12 +28,12 @@ public partial class HireWorkersWindow : Control
 		set
 		{
 			_selected = value;
-			btnOk.Disabled = value == null;
+			SetOkEnabled(value != null);
 		}
 	}
 
 	public event Action<Worker> WorkerSelectedToHire;
-	public event Action Cancel;
+	// El antiguo evento "Cancel" ahora es "Cancelled" (heredado de ModalBase)
 
 
 	public void Init(Farm _farm)
@@ -44,43 +42,25 @@ public partial class HireWorkersWindow : Control
 		Selected = null;
 	}
 
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
+	protected override void OnReady()
 	{
 		lstJobs = GetNode<HBoxContainer>("%lstJobs");
 		lstWorkers = GetNode<VBoxContainer>("%lstWorkers");
-		btnOk = GetNode<TextureButton>("%btnOk");
-		btnCancel = GetNode<TextureButton>("%btnCancel");
 		lbWorkerName = GetNode<Label>("%lbWorkerName");
 		lbWorkerSalary = GetNode<Label>("%lbWorkerSalary");
 		workerIcon = GetNode<TextureRect>("%workerIcon");
-
-
-		btnOk.Pressed += OnBtnOkPressed;
-		btnCancel.Pressed += OnBtnCancelPressed;
 	}
 
-	public override void _ExitTree()
+	protected override bool CanAccept() => Selected != null;
+
+	protected override void OnAccept()
 	{
-		btnOk.Pressed -= OnBtnOkPressed;
-		btnCancel.Pressed -= OnBtnCancelPressed;
+		mapInteraction.BeginPlaceWorker(Selected);
+		WorkerSelectedToHire?.Invoke(Selected);
 	}
 
-	private void OnBtnOkPressed()
+	protected override void OnClosed()
 	{
-		if (Selected != null)
-		{
-			mapInteraction.BeginPlaceWorker(Selected);
-			WorkerSelectedToHire?.Invoke(Selected);
-		}
-		Hide();
-		Selected = null;
-	}
-
-	private void OnBtnCancelPressed()
-	{
-		Hide();
-		Cancel?.Invoke();
 		Selected = null;
 	}
 
@@ -99,9 +79,8 @@ public partial class HireWorkersWindow : Control
 			jobItemProp.JobPressed += OnJobTabPressed;
 			lstJobs.AddChild(jobItemProp);
 		}
-		
 
-		Visible = true;
+		Open();
 	}
 
 	private void OnJobTabPressed(JobData job)
@@ -129,10 +108,5 @@ public partial class HireWorkersWindow : Control
 			lbWorkerSalary.Text = worker.BaseSalary.ToString();
 			workerIcon.Texture = worker.Job.Icon;
 		}
-	}
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
 	}
 }
