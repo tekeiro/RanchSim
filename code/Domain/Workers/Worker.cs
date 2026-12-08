@@ -59,6 +59,14 @@ public class Worker
         Orientation = orientation;
     }
 
+    /// <summary>Gira al trabajador hacia un punto del mapa (coordenadas locales).</summary>
+    public void FaceTowards(Vector2 target)
+    {
+        var orientation = VectorUtils.FaceTowards(Position, target);
+        if (orientation != null)
+            Orientation = (Orientation) orientation;
+    }
+
     public void ReceiveTask(WorkerTask workerTask)
     {
         CurrentTask = workerTask;
@@ -103,7 +111,7 @@ public class Worker
             float distance = toNext.Length();
 
             if (distance > 0.01f)
-                Orientation = DirectionToOrientation(toNext);
+                Orientation = VectorUtils.DirectionToOrientation(toNext);
 
             if (distance <= remaining)
             {
@@ -118,15 +126,6 @@ public class Worker
             }
         }
     }
-
-    private static Orientation DirectionToOrientation(Vector2 dir)
-    {
-        // Eje dominante: también vale para las diagonales
-        if (Mathf.Abs(dir.X) > Mathf.Abs(dir.Y))
-            return dir.X > 0 ? Orientation.Right : Orientation.Left;
-        return dir.Y > 0 ? Orientation.Down : Orientation.Up;
-    }
-
 
     //  ====================  2. TAREA  =========================
     private void UpdateTask(double gameDeltaMinutes)

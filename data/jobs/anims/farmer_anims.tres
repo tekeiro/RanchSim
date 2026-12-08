@@ -664,7 +664,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y582e")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"hand_f_down",
 "speed": 5.0
 }, {
@@ -675,7 +675,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dl1lt")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"hand_f_left",
 "speed": 5.0
 }, {
@@ -686,7 +686,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ytw6q")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"hand_f_right",
 "speed": 5.0
 }, {
@@ -697,7 +697,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_uapcv")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"hand_f_up",
 "speed": 5.0
 }, {

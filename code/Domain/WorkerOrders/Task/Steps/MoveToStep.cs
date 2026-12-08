@@ -4,20 +4,32 @@ using Godot;
 
 public class MoveToStep : TaskStep
 {
+    public MoveToStepData MoveData {get;}
+
     private bool noRoute = false;
 
-    public MoveToStep(MoveToStepData data) : base(data) {}
+    public MoveToStep(MoveToStepData data) : base(data) 
+    {
+        MoveData = data;
+    }
 
     protected override void OnBegin(Worker worker, WorkerTask task)
     {
+        
         noRoute = false;
+        // sin destino: el paso se completa en Tick
         if (task.TargetCell is not Vector2I targetCell)
-            return;                                  // sin destino: el paso se completa en Tick
+            return;
 
-        var route = task.TaskServices.FindPathForWorker(worker.Position, targetCell).ToList();
+        var services = task.TaskServices;
+        var route = MoveData.StopAdjacent
+            ? services.FindPathToAdjacent(worker.Position, targetCell)
+            : services.FindPathForWorker(worker.Position, targetCell).ToList();
+        
+        // celda inalcanzable (bloqueada o fuera del mapa)
         if (route.Count == 0)
         {
-            noRoute = true;                          // celda inalcanzable (bloqueada o fuera del mapa)
+            noRoute = true;
             return;
         }
         worker.StartMovingToTarget(route);
@@ -28,8 +40,7 @@ public class MoveToStep : TaskStep
         if (noRoute)
             return StepResult.GivenUp;
 
-        // La ruta termina en el centro de la celda objetivo:
-        // cuando el trabajador la ha recorrido entera, ha llegado.
+        
         if (!worker.IsMoving)
             return FireCompleted();
 

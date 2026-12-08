@@ -1,5 +1,7 @@
 
 
+using Godot;
+
 public class WorkStep : TaskStep
 {
     public WorkStepData Data {get;}
@@ -16,6 +18,8 @@ public class WorkStep : TaskStep
     protected override void OnBegin(Worker worker, WorkerTask task)
     {
         // No se reinicia MinutesCounter: si otro trabajador lo retoma, sigue donde se quedó.
+        if (task.TargetCell is Vector2I cell)
+            worker.FaceTowards(task.TaskServices.CellToLocal(cell));
     }
 
     public override StepResult OnTick(Worker worker, WorkerTask task, double minutes)
