@@ -69,17 +69,28 @@ public partial class WorkersController : Node2D
 
 	private string GetAnimName(Worker worker)
 	{
-		switch(worker.Status)
+		if (worker.IsIdle)
+			return "idle";
+		else if (worker.IsMoving)
+			return "walk";
+		else if (worker.IsResting)
+			return "sit";
+		else if (worker.IsWorking)
 		{
-			case WorkerStatus.Idle:
-				return "idle";
-			case WorkerStatus.Moving:
-				return "walk";
-			case WorkerStatus.Resting:
-				return "sit";
-			default:
-				return "";
+			var currentTask = worker.CurrentTask;
+			if (currentTask != null)
+			{
+				var currentStep = currentTask.CurrentStep;
+				if (currentStep != null && currentStep is WorkStep workStep)
+				{
+					return workStep.Data.AnimName;
+				}
+			}
+			GD.PushError($"Worker {worker.Name} couldnt animate properly due to is working but its not in WorkStep step");
+			return "idle";
 		}
+		else
+			return "";
 	}
 
 	private string GetGenre(Worker worker)

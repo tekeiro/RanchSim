@@ -1,5 +1,7 @@
 
 public enum HotbarActions
 {
-    HireWorkers
+    HireWorkers,
+    TillPlots,
+    PlantCrops,
 }

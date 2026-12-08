@@ -12,6 +12,7 @@ public class WorkerTaskSystem
     // ========  TASK LISTS  =================================
     private readonly List<WorkerTask> notAssigned = new();
     private readonly List<WorkerTask> assigned = new();
+    private Dictionary<Vector2I, WorkerTask> tasksGhosts = new();
     // =======================================================
 
     public TaskServices TaskServices {get; private set;}
@@ -37,6 +38,8 @@ public class WorkerTaskSystem
         SubscribeToWorkerIdleEvents();
     }
 
+    public bool HasTaskAt(Vector2I cell) => tasksGhosts.ContainsKey(cell);
+    public IReadOnlyDictionary<Vector2I, WorkerTask> TaskGhosts => tasksGhosts.AsReadOnly();
 
     //  =========================  TASK MANAGEMENT  =========================================
     public void AddTaskToQueue(WorkerTask task)
@@ -45,10 +48,14 @@ public class WorkerTaskSystem
         if (hasBeenAssigned)
         {
             assigned.Add(task);
+            if (task.TargetCell != null)
+                tasksGhosts[(Vector2I) task.TargetCell] = task;
         }
         else
         {
             notAssigned.Add(task);
+            if (task.TargetCell != null)
+                tasksGhosts[(Vector2I) task.TargetCell] = task;
         }
         
         TaskAdded?.Invoke(task);
@@ -104,6 +111,8 @@ public class WorkerTaskSystem
         
         // TODO La tarea es borrada al final
         assigned.Remove(task);
+        if (task.TargetCell != null)
+            tasksGhosts.Remove((Vector2I) task.TargetCell);
     }
     
 

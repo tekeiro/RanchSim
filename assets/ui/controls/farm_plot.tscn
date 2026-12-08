@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bn00xekexk2yu"]
+
+[ext_resource type="Script" uid="uid://cs8u725uldlhd" path="res://code/Controls/MainGameScene/CropNode.cs" id="1_ilx7m"]
+[ext_resource type="Texture2D" uid="uid://babqj4n2x6mx" path="res://assets/tilesets/ground.png" id="2_ec2hf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_an1mp"]
+atlas = ExtResource("2_ec2hf")
+region = Rect2(32, 336, 16, 16)
+
+[node name="FarmPlot" type="Node2D" unique_id=1028757915]
+script = ExtResource("1_ilx7m")
+
+[node name="Plot" type="Sprite2D" parent="." unique_id=1566348208]
+unique_name_in_owner = true
+texture = SubResource("AtlasTexture_an1mp")
+
+[node name="Crop" type="Sprite2D" parent="." unique_id=1474689317]
+unique_name_in_owner = true

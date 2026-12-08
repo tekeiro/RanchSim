@@ -8,6 +8,9 @@ public partial class WorkerTaskData : GameData
     public TaskType Type {get; set;}
 
     [Export]
+    public Texture2D GhostSprite {get; set;} = null;
+
+    [Export]
     public Godot.Collections.Array<Jobs> JobsAllowed = new();
 
     [Export]

@@ -25,10 +25,10 @@ public partial class HotbarActionBtn : TextureButton
 		Pressed += OnHotbarActionPressed;
 	}
 
-    public override void _ExitTree()
-    {
-        Pressed -= OnHotbarActionPressed;
-    }
+	public override void _ExitTree()
+	{
+		Pressed -= OnHotbarActionPressed;
+	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
@@ -36,8 +36,8 @@ public partial class HotbarActionBtn : TextureButton
 	}
 
 	private void OnHotbarActionPressed()
-    {
-        ActionPressed?.Invoke(Action);
-    }
+	{
+		ActionPressed?.Invoke(Action);
+	}
 
 }

@@ -3,6 +3,11 @@ using Godot;
 
 public interface IMapTool
 {
+    /// <summary>
+    /// Indica si la herramienta puede colocar varios a la vez
+    /// </summary>
+    bool AllowBatchTooling { get; }
+
     /// <summary>Se activa la herramienta. Crear fantasmas, cursores, etc.</summary>
     void OnEnter(MapInteraction ctx);
 

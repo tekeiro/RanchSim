@@ -1,10 +1,8 @@
 using Godot;
+using static GameConstants;
 
 public class PlaceWorkerTool : IMapTool
 {
-    private static readonly Color ValidColor   = new(0.4f, 1f, 0.4f, 0.6f);
-    private static readonly Color InvalidColor = new(1f, 0.3f, 0.3f, 0.6f);
-
 
     private readonly Worker _candidate;
     private readonly WorkerSystem _workers;
@@ -14,6 +12,8 @@ public class PlaceWorkerTool : IMapTool
 
     private MapInteraction _ctx = null!;
     private WorkerFarmerGhost? _ghost;
+
+    public bool AllowBatchTooling => false;
 
     public PlaceWorkerTool(Worker candidate, WorkerSystem workers,
                            MapSystem map, PackedScene ghostScene)
@@ -58,7 +58,7 @@ public class PlaceWorkerTool : IMapTool
 
     public void OnCancel()
     {
-        // TODO: decidir: ¿se pierde el candidato o se reabre el modal?
+        
     }
 
     private bool IsValid(Vector2I cell)

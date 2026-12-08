@@ -3,7 +3,11 @@ using System;
 
 public partial class UiContainer : CanvasLayer
 {
-	[Export] public Farm Farm {get; set;} = null;
+	[Export]
+	 public Farm Farm {get; set;} = null;
+
+	[Export]
+	public MapInteraction mapInteraction {get; set;} = null;
 
 	// ----- HOTBARS
 	private HotbarActionBtn hireWorkersBtn;
@@ -35,6 +39,11 @@ public partial class UiContainer : CanvasLayer
 		{
 			case HotbarActions.HireWorkers:
 				hireWorkersModal.ShowModal(GameConstants.NUMBER_OF_CANDIDATES);
+				break;
+			case HotbarActions.TillPlots:
+				mapInteraction.BeginTillPlot();
+				break;
+			case HotbarActions.PlantCrops:
 				break;
 		}
 	}

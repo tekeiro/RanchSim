@@ -1,4 +1,4 @@
-
+using Godot;
 
 public static class GameConstants
 {
@@ -6,6 +6,9 @@ public static class GameConstants
     public static int NUMBER_OF_CANDIDATES = 10;
 
     public const int STAT_MAX = 1000;
+
+    public static readonly Color ValidColor   = new(0.4f, 1f, 0.4f, 0.6f);
+    public static readonly Color InvalidColor = new(1f, 0.3f, 0.3f, 0.6f);
 
     // ===================== TRABAJADORES =====================
     /// <summary>Velocidad al caminar, en celdas por minuto de juego.</summary>

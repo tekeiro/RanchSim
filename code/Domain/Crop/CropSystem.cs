@@ -19,8 +19,10 @@ public class CropSystem
     private readonly List<ThreatType> threatKeysBuffer = new();
 
     public event Action<FarmPlotEvent>? PlotEvent;
+    public event Action<Vector2I, FarmPlot> PlotAdded;
+    public event Action<Vector2I, FarmPlot> PlotRemoved;
 
-    public IReadOnlyDictionary<Vector2I, FarmPlot> Plots => plots;
+    public IReadOnlyDictionary<Vector2I, FarmPlot> Plots => plots.AsReadOnly();
 
     public CropSystem(GameDatabase database, RandomNumberGenerator rng, TimeSystem timeSystem)
     {
@@ -39,6 +41,7 @@ public class CropSystem
     }
 
     public FarmPlot? GetPlot(Vector2I cell) => plots.GetValueOrDefault(cell);
+    public bool HasPlot(Vector2I cell) => plots.ContainsKey(cell);
 
 
     // ===================== ACCIONES =====================
@@ -46,6 +49,7 @@ public class CropSystem
     {
         if (plots.ContainsKey(cell)) return false;
         plots[cell] = new FarmPlot(cell);
+        PlotAdded?.Invoke(cell, plots[cell]);
         return true;
     }
 

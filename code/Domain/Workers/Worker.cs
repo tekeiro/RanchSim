@@ -25,6 +25,8 @@ public class Worker
     public WorkerTask? CurrentTask {get; private set;} = null;
     public bool IsWorking => CurrentTask != null;
     public bool IsMoving => pathToMove.Count > 0;
+    public bool IsIdle => Status == WorkerStatus.Idle;
+    public bool IsResting => Status == WorkerStatus.Resting;
 
     /// <summary>Paso que este trabajador ha empezado (Begin). Si cambia el paso actual, hay que hacer Begin del nuevo.</summary>
     private TaskStep? activeStep = null;

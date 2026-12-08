@@ -11,6 +11,8 @@ public partial class MapInteraction : Node2D
 
 	[ExportGroup("Ghosts")]
 	[Export] public PackedScene WorkerGhostScene {get; set; } = null;
+	
+	[Export] public PackedScene TillPlotScene {get; set;} = null;
 
 	public IMapTool? ActiveTool {get; private set;} = null;
 	private Vector2I? hoveredCell;
@@ -21,7 +23,8 @@ public partial class MapInteraction : Node2D
 	// ========================  MAP TOOL FACTORY =======================================
 	public void BeginPlaceWorker(Worker candidate)
 		=> SetTool(new PlaceWorkerTool(candidate, Farm.WorkerSystem, Farm.MapSystem, WorkerGhostScene));
-
+	public void BeginTillPlot()
+		=> SetTool(new TillPlotTool(Farm, TillPlotScene));
 
 	// ========================  MAP TOOL FACTORY =======================================
 
@@ -81,7 +84,7 @@ public partial class MapInteraction : Node2D
 
 		if (e is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
 		{
-			if (ActiveTool.OnClick(MouseCell()))
+			if (ActiveTool.OnClick(MouseCell()) && !ActiveTool.AllowBatchTooling)
 				ClearTool();
 			GetViewport().SetInputAsHandled();
 		}

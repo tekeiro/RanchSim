@@ -47,6 +47,8 @@ public class FarmPlot
     public IReadOnlyDictionary<ThreatType, int> Threats => threatSeverity;
     public IEnumerable<ActiveTreatment> ActiveTreatments => activeTreatments.Values;
 
+    public event Action<FarmPlot> PlotChanged;
+
     public FarmPlot(Vector2I cell)
     {
         Cell = cell;
@@ -75,6 +77,7 @@ public class FarmPlot
 
         UpdateNeedLevels();   // el rango óptimo ha cambiado
         AddEvent(FarmPlotEventType.Planted);
+        PlotChanged?.Invoke(this);
         return true;
     }
 
@@ -87,6 +90,7 @@ public class FarmPlot
         var stack = new ItemStack(crop.Produce, amount, QualityTracker.FromPoints(qualityPoints));
 
         RemoveCrop();
+        PlotChanged?.Invoke(this);
         return stack;
     }
 
@@ -94,6 +98,7 @@ public class FarmPlot
     {
         if (!IsDead) return false;
         RemoveCrop();
+        PlotChanged?.Invoke(this);
         return true;
     }
 
@@ -114,6 +119,7 @@ public class FarmPlot
 
         UpdateNeedLevels();
         AddEvent(FarmPlotEventType.Emptied);
+        PlotChanged?.Invoke(this);
     }
 
 
@@ -122,12 +128,14 @@ public class FarmPlot
     {
         Moisture = ClampStat(Moisture + amount);
         UpdateNeedLevels();
+        PlotChanged?.Invoke(this);
     }
 
     public void ApplyNutrients(int amount)
     {
         Nutrient = ClampStat(Nutrient + amount);
         UpdateNeedLevels();
+        PlotChanged?.Invoke(this);
     }
 
     public void ApplyTreatment(TreatmentData treatment)
@@ -150,6 +158,7 @@ public class FarmPlot
 
         // Un tratamiento activo por amenaza: el nuevo sustituye al anterior y reinicia los días
         activeTreatments[target] = new ActiveTreatment(treatment);
+        PlotChanged?.Invoke(this);
     }
 
 
@@ -164,6 +173,7 @@ public class FarmPlot
 
         threatSeverity[threat] = ClampStat(severity);
         AddEvent(FarmPlotEventType.ThreatAppeared, threat);
+        PlotChanged?.Invoke(this);
         return true;
     }
 
@@ -172,7 +182,10 @@ public class FarmPlot
     {
         if (amount <= 0 || IsProtectedAgainst(threat)) return;
         if (threatSeverity.TryGetValue(threat, out int severity))
+        {
             threatSeverity[threat] = ClampStat(severity + amount);
+            PlotChanged?.Invoke(this);
+        }
     }
 
 
@@ -184,6 +197,7 @@ public class FarmPlot
             // Suelo vacío o con planta muerta: solo se evapora
             Moisture = ClampStat(Moisture - SOIL_EVAPORATION_PER_HOUR);
             UpdateNeedLevels();
+            PlotChanged?.Invoke(this);
             return;
         }
 
@@ -194,7 +208,10 @@ public class FarmPlot
         int nutrientFactor = NeedFactor(Nutrient, crop.NutrientOptimal);
 
         ApplyHourlyDamage(threats, waterFactor, nutrientFactor);
-        if (!IsAlive) return;
+        if (!IsAlive) {
+            PlotChanged?.Invoke(this);
+            return;
+        }
 
         // B2: media de los factores
         int care = (waterFactor + nutrientFactor + Health) / 3;
@@ -207,6 +224,7 @@ public class FarmPlot
             Health = ClampStat(Health + HEALTH_REGEN_PER_HOUR);
 
         Grow(care);
+        PlotChanged?.Invoke(this);
     }
 
     public void OnDayPassed()
@@ -227,12 +245,16 @@ public class FarmPlot
         }
 
         ResetDailyCare();
+        PlotChanged?.Invoke(this);
     }
 
     public void OnSeasonPassed(Season newSeason)
     {
-        if (IsAlive && !crop!.AllowedToGrowth.Contains(newSeason))
+        if (IsAlive && !crop!.AllowedToGrowth.Contains(newSeason)) 
+        {
             Kill();
+            PlotChanged?.Invoke(this);
+        }
     }
 
 

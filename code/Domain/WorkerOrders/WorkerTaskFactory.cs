@@ -40,11 +40,11 @@ public class WorkerTaskFactory
 
     
     //  ======================  FACTORY  ==================================
-    public WorkerTask TillPlot(Vector2I cell, SeedData seed)
+    public WorkerTask TillPlot(Vector2I cell)
     {
         return CreateAndQueueTask(new WorkerTask(
             taskSystem, GetTaskDataByType(TaskType.TillPlot), 
-                cell, ListOf(TaskParam.FromSeed(seed))
+                cell, Empty()
         ));
     }
 
