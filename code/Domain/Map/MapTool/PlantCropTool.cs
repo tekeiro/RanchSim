@@ -13,7 +13,7 @@ public class PlantCropTool : IMapTool
 
 	private SeedData _seed = null;
 	private MapInteraction _ctx = null!;
-	private Node2D _ghost = null;
+	private ItemGhostNode _ghost = null;
 
 	public bool AllowBatchTooling => true;
 
@@ -33,7 +33,8 @@ public class PlantCropTool : IMapTool
 	public void OnEnter(MapInteraction ctx)
 	{
 		_ctx = ctx;
-		_ghost = _ghostScene.Instantiate<Node2D>();
+		_ghost = _ghostScene.Instantiate<ItemGhostNode>();
+		_ghost.Init(_seed, showCrop: true);
 		_ctx.AddChild(_ghost);
 	}
 

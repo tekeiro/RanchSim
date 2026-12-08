@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b42b0yarljeyb"]
+
+[ext_resource type="Script" uid="uid://beyrkt47excv0" path="res://code/Controls/MainGameScene/GhostNodes/ItemGhostNode.cs" id="1_urkqt"]
+[ext_resource type="Material" uid="uid://dtb8ruapg1358" path="res://assets/shaders/ghost_blueprint.tres" id="2_w4w51"]
+
+[node name="itemGhostRoot" type="Node2D" unique_id=477807919]
+script = ExtResource("1_urkqt")
+
+[node name="icon" type="Sprite2D" parent="." unique_id=708530302]
+unique_name_in_owner = true
+material = ExtResource("2_w4w51")
