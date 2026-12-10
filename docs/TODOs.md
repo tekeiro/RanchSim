@@ -22,3 +22,4 @@
 - [ ] Zoom interfaz
 - [ ] Los trabajadores tienen energia que se le va disminuyendo y cuando llega a nivel bajo dejan de trabajar
 - [ ] Cuando un trabajador se cansa, deja la tarea y esta debe volver al taskSystem
+- [ ] Cambiar como se ven los blueprints de tareas en el mapa
